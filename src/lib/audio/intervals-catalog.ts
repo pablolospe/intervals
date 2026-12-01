@@ -325,8 +325,9 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
         {
           title: "My Way",
           artist: "Frank Sinatra",
-          // do la do la sol la — "And-now-the-end-is-near"
-          motif: [n(0, 0.5), n(9, 2), n(12, 0.5), n(9, 1), n(7, 0.5), n(9, 2)],
+          bpm: 76,
+          // sol(1), mi(2.5), re(0.5), mi(0.5), re(0.5), mi(3) — "And now, the end is near"
+          motif: [n(0, 1), n(9, 2.5), n(7, 0.5), n(9, 0.5), n(7, 0.5), n(9, 3)],
         },
       ],
       desc: [
