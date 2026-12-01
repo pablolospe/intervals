@@ -235,7 +235,7 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
         {
           title: "Black Sabbath",
           artist: "Black Sabbath",
-          motif: [n(0, 1), n(-6, 3), n(-12, 1), n(0, 1), n(-6, 3)],
+          motif: [n(0, 2), n(-6, 4)],
         },
       ],
     },
@@ -249,7 +249,7 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
         {
           title: "Star Wars (Main Theme)",
           artist: "John Williams",
-          motif: [n(0, 1), n(7, 1.5), n(5, 0.33), n(4, 0.33), n(2, 0.34), n(12, 1.5), n(7, 1.5)],
+          motif: [n(0, 2), n(7, 2), n(5, 0.33), n(4, 0.33), n(2, 0.34), n(12, 2), n(7, 1)],
         },
         {
           title: "Estrellita (Twinkle Twinkle)",
@@ -259,7 +259,7 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
       desc: [
         {
           title: "Los Picapiedras",
-          motif: [n(0, 1), n(-7, 1), n(5, 1.5), n(2, 0.5), n(0, 1), n(-7, 1)],
+          motif: [n(0, 1), n(-7, 1.5), n(5, 1), n(2, 0.5), n(0, 1), n(-7, 1.5)],
         },
         {
           title: "Game of Thrones",

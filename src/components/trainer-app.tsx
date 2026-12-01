@@ -335,7 +335,12 @@ export function TrainerApp({ mode }: { mode: "recognize" | "sing" }) {
                         } disabled:cursor-not-allowed disabled:opacity-40`}
                       >
                         <span aria-hidden className="mr-1 text-[10px]">♫</span>
-                        {s.title}
+                        <span>{s.title}</span>
+                        {s.artist && (
+                          <span className={isSel ? "text-violet-200/75" : "text-zinc-500"}>
+                            {" "}— {s.artist}
+                          </span>
+                        )}
                       </button>
                     );
                   })}
