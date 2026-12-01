@@ -27,7 +27,7 @@ describe("catalog", () => {
   it("builds interval and transposed motif notes", () => {
     const d = getInterval("m3-desc");
     expect(intervalNotes(d, 65).map((n) => n.midi)).toEqual([65, 62]);
-    expect(motifNotes(d, 70).map((n) => n.midi)).toEqual([70, 67, 67, 69, 70, 72]);
+    expect(motifNotes(d, 70).map((n) => n.midi)).toEqual([70, 67, 67, 70, 72, 65]);
     expect(() => getInterval("nope")).toThrow();
   });
 

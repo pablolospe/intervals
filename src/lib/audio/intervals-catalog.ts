@@ -128,11 +128,12 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
         {
           title: "Hey Jude",
           artist: "The Beatles",
-          motif: [n(0, 1), n(-3, 1.5), n(-3, 0.5), n(-1, 0.5), n(0, 0.5), n(2, 2)],
+          bpm: 76,
+          motif: [n(0, 1), n(-3, 2.5), n(-3, 0.5), n(0, 0.5), n(2, 0.5), n(-5, 2)],
         },
         {
           title: "Te quiero yo (Barney)",
-          motif: [n(0, 1), n(-3, 1), n(0, 1), n(-3, 1), n(2, 0.5), n(0, 0.5), n(-1, 0.5), n(-3, 1.5)],
+          motif: [n(0, 0.5), n(0, 1), n(-3, 1), n(0, 1)],
         },
       ],
     },
