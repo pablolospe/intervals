@@ -13,18 +13,18 @@ La app muestra una imagen por **intervalo y dirección** en el cartel de resulta
 | 2da menor asc  | Tiburón (Jaws) · John Williams                      | [ ] Tiburón (Jaws) · [ ] La Pantera Rosa                                         |
 | 2da menor desc | Ludwig van Beethoven (Para Elisa)                     | [ ] Para Elisa · [ ] Fly Me to the Moon                                          |
 | 2da mayor asc  | La torta (Cumpleaños feliz)                           | [ ] Cumpleaños feliz · [ ] Martinillo (Frère Jacques)                            |
-| 2da mayor desc | Paul McCartney · The Beatles (Yesterday)             | [ ] Yesterday · [ ] Mary Had a Little Lamb                                       |
+| 2da mayor desc | Paul McCartney · The Beatles (Yesterday)             | [x] Yesterday · [ ] Mary Had a Little Lamb                                       |
 | 3ra menor asc  | Ritchie Blackmore · Deep Purple (Smoke on the Water) | [ ] Smoke on the Water · [ ] Greensleeves · [ ] Arrullo (Canción de cuna)        |
-| 3ra menor desc | Paul McCartney · The Beatles (Hey Jude)              | [ ] Hey Jude · [ ] Te quiero yo (Barney)                                         |
-| 3ra mayor asc  | Louis Armstrong (When the Saints Go Marching In)      | [ ] When the Saints Go Marching In *(retocar ritmo)* · [ ] Kumbaya *(retocar ritmo)* |
+| 3ra menor desc | Paul McCartney · The Beatles (Hey Jude)              | [x] Hey Jude · [x] Te quiero yo (Barney)                                         |
+| 3ra mayor asc  | Louis Armstrong (When the Saints Go Marching In)      | [ ] When the Saints Go Marching In *(retocar ritmo)* · [x] Kumbaya               |
 | 3ra mayor desc | Ludwig van Beethoven (5ta Sinfonía)                  | [ ] 5ta Sinfonía · [ ] Swing Low, Sweet Chariot · [ ] Águas de Março             |
 | 4ta justa asc  | La novia (Marcha nupcial · Wagner)                    | [x] Bridal Chorus · [x] Arroz con leche                                          |
-| 4ta justa desc | Wolfgang Amadeus Mozart (Pequeña serenata nocturna)  | [ ] Pequeña serenata nocturna · [ ] Born Free                                    |
-| Tritono asc    | Homero Simpson · Los Simpson                         | [ ] The Simpsons · [ ] Maria (West Side Story)                                   |
-| Tritono desc   | Eddie de Pearl Jam (Even Flow)                        | [x] Even Flow · [ ] Black Sabbath                                                |
-| 5ta justa asc  | Luke Skywalker · Star Wars                           | [ ] Star Wars · [ ] Estrellita                                                   |
-| 5ta justa desc | Pedro Picapiedra · Los Picapiedras                   | [ ] Los Picapiedras · [ ] Game of Thrones                                        |
-| 6ta menor asc  | John Lennon (In My Life · The Beatles)                | [x] In My Life (intro) · [ ] The Entertainer · [ ] Conquest of Paradise          |
+| 4ta justa desc | Wolfgang Amadeus Mozart (Pequeña serenata nocturna)  | [x] Pequeña serenata nocturna · [x] Born Free                                    |
+| Tritono asc    | Homero Simpson · Los Simpson                         | [x] The Simpsons · [ ] Maria (West Side Story)                                   |
+| Tritono desc   | Eddie de Pearl Jam (Even Flow)                        | [x] Even Flow · [x] Black Sabbath                                                |
+| 5ta justa asc  | Luke Skywalker · Star Wars                           | [x] Star Wars · [ ] Estrellita                                                   |
+| 5ta justa desc | Pedro Picapiedra · Los Picapiedras                   | [x] Los Picapiedras · [ ] Game of Thrones                                        |
+| 6ta menor asc  | John Lennon (In My Life · The Beatles)                | [x] In My Life (intro) · [x] The Entertainer · *(Conquest of Paradise oculta)*   |
 | 6ta menor desc | Tom Jobim (Chega de Saudade)                          | [ ] Chega de Saudade · [ ] Love Story                                            |
 | 6ta mayor asc  | Carlos Gardel (El día que me quieras)                | [x] El día que me quieras · [x] My Way                                           |
 | 6ta mayor desc | Thom Yorke · Radiohead (No Surprises)                | [x] No Surprises · [x] Nobody Knows the Trouble I've Seen                        |
@@ -41,12 +41,12 @@ Los 24 intervalos ya tienen su personaje cargado.
 
 ---
 
-## Revisión de melodías / motifs (51 canciones en catálogo)
+## Revisión de melodías / motifs (52 canciones activas en catálogo)
 
 Lista completa de canciones configuradas en `src/lib/audio/intervals-catalog.ts` para auditar auditivamente y ajustar notas/ritmo.
 
-- **Revisadas y confirmadas:** 14 / 51
-- **Pendientes de revisión:** 37 / 51
+- **Revisadas y confirmadas:** 25 / 52
+- **Pendientes de revisión:** 27 / 52
 
 ### 1. 2da menor
 - **Ascendente (`m2-asc`):**
@@ -61,7 +61,7 @@ Lista completa de canciones configuradas en `src/lib/audio/intervals-catalog.ts`
   - [ ] **Cumpleaños feliz**
   - [ ] **Martinillo (Frère Jacques)**
 - **Descendente (`M2-desc`):**
-  - [ ] **Yesterday** — The Beatles
+  - [x] **Yesterday** — The Beatles
   - [ ] **Mary Had a Little Lamb**
 
 ### 3. 3ra menor
@@ -70,13 +70,13 @@ Lista completa de canciones configuradas en `src/lib/audio/intervals-catalog.ts`
   - [ ] **Greensleeves**
   - [ ] **Arrullo (Canción de cuna)** — Johannes Brahms
 - **Descendente (`m3-desc`):**
-  - [ ] **Hey Jude** — The Beatles
-  - [ ] **Te quiero yo (Barney)**
+  - [x] **Hey Jude** — The Beatles
+  - [x] **Te quiero yo (Barney)**
 
 ### 4. 3ra mayor
 - **Ascendente (`M3-asc`):**
   - [ ] **When the Saints Go Marching In** — Louis Armstrong *(retocar ritmo — prioridad baja)*
-  - [ ] **Kumbaya** *(retocar ritmo — prioridad baja)*
+  - [x] **Kumbaya**
 - **Descendente (`M3-desc`):**
   - [ ] **5ta Sinfonía** — Ludwig van Beethoven
   - [ ] **Swing Low, Sweet Chariot**
@@ -87,30 +87,30 @@ Lista completa de canciones configuradas en `src/lib/audio/intervals-catalog.ts`
   - [x] **Bridal Chorus (Here Comes the Bride)** — Richard Wagner
   - [x] **Arroz con leche**
 - **Descendente (`P4-desc`):**
-  - [ ] **Pequeña serenata nocturna** — Wolfgang Amadeus Mozart
-  - [ ] **Born Free** — John Barry
+  - [x] **Pequeña serenata nocturna** — Wolfgang Amadeus Mozart
+  - [x] **Born Free** — John Barry
 
 ### 6. Tritono
 - **Ascendente (`TT-asc`):**
-  - [ ] **The Simpsons** — Danny Elfman
+  - [x] **The Simpsons** — Danny Elfman
   - [ ] **Maria (West Side Story)** — Leonard Bernstein
 - **Descendente (`TT-desc`):**
   - [x] **Even Flow** — Pearl Jam
-  - [ ] **Black Sabbath** — Black Sabbath
+  - [x] **Black Sabbath** — Black Sabbath
 
 ### 7. 5ta justa
 - **Ascendente (`P5-asc`):**
-  - [ ] **Star Wars (Main Theme)** — John Williams
+  - [x] **Star Wars (Main Theme)** — John Williams
   - [ ] **Estrellita (Twinkle Twinkle)**
 - **Descendente (`P5-desc`):**
-  - [ ] **Los Picapiedras**
+  - [x] **Los Picapiedras**
   - [ ] **Game of Thrones** — Ramin Djawadi
 
 ### 8. 6ta menor
 - **Ascendente (`m6-asc`):**
   - [x] **In My Life (intro)** — The Beatles
-  - [ ] **The Entertainer** — Scott Joplin
-  - [ ] **Conquest of Paradise** — Vangelis
+  - [x] **The Entertainer** — Scott Joplin
+  - ~~**Conquest of Paradise** — Vangelis~~ *(oculta por ahora)*
 - **Descendente (`m6-desc`):**
   - [ ] **Chega de Saudade** — Tom Jobim
   - [ ] **Love Story (Where Do I Begin)** — Francis Lai

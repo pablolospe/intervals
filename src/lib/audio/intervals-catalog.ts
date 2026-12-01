@@ -278,19 +278,19 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
         {
           title: "In My Life (intro)",
           artist: "The Beatles",
-          // miii - doooo (agudo), mi fa sol si (6ta menor asc: 0 -> +8)
-          motif: [n(0, 1.5), n(8, 2), n(0, 0.5), n(1, 0.5), n(3, 0.5), n(7, 1.5)],
+          // mi - do (agudo), mi fa sol si (6ta menor asc: 0 -> +8)
+          motif: [n(0, 1), n(8, 1), n(0, 0.5), n(1, 0.5), n(3, 0.5), n(7, 2)],
         },
         {
           title: "The Entertainer",
           artist: "Scott Joplin",
-          motif: [n(0, 0.75), n(8, 1), n(5, 0.5), n(8, 0.5), n(5, 0.5), n(8, 1.5)],
+          motif: [n(0, 0.5), n(8, 1), n(0, 0.5), n(8, 1), n(0, 0.5), n(8, 2)],
         },
-        {
-          title: "Conquest of Paradise",
-          artist: "Vangelis",
-          motif: [n(0, 1.5), n(8, 2), n(7, 2)],
-        },
+        // {
+        //   title: "Conquest of Paradise",
+        //   artist: "Vangelis",
+        //   motif: [n(0, 1.5), n(8, 2), n(7, 2)],
+        // },
       ],
       desc: [
         {
