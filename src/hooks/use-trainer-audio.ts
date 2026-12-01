@@ -112,7 +112,9 @@ export function useTrainerAudio() {
     if (selection === "random" && phase !== "SUCCESS" && phase !== "MISS") return;
     const id = currentId ?? (selection !== "random" ? directedId(selection, direction) : null);
     if (!id) return;
-    playNotes(motifNotes(getInterval(id), rootMidi ?? 60, songIndex), 100);
+    const def = getInterval(id);
+    const song = def.songs[songIndex] ?? def.song;
+    playNotes(motifNotes(def, rootMidi ?? 60, songIndex), song.bpm ?? 100);
   }, [playNotes]);
 
   useEffect(

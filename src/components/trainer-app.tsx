@@ -7,6 +7,7 @@ import { live } from "@/lib/live-pitch";
 import { useTrainer, type Phase } from "@/store/trainer-store";
 import { useTrainerAudio } from "@/hooks/use-trainer-audio";
 import { useHydrated } from "./store-hydrator";
+import { ActivityInfoButton } from "./activity-info-button";
 import { IdentifyModal } from "./identify-modal";
 import { getMascotCharacter, getMascotReaction, Mascot, type Mood } from "./mascot";
 import { MiniPiano } from "./mini-piano";
@@ -95,11 +96,11 @@ export function TrainerApp({ mode }: { mode: "recognize" | "sing" }) {
     <SuiteShell active={mode}>
     <main data-theme={mode} className="mx-auto flex min-h-0 w-full flex-1 max-w-5xl flex-col gap-2.5 p-2.5 text-zinc-100 sm:gap-3 sm:p-5 md:overflow-hidden">
       <header className="flex shrink-0 items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <h1 className="whitespace-nowrap text-xl font-extrabold leading-tight tracking-tight text-emerald-400 sm:text-3xl">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
+          <h1 className="truncate text-xl font-extrabold leading-tight tracking-tight text-emerald-400 sm:text-3xl">
             {mode === "recognize" ? "adivinar intervalos" : "cantar intervalos"}
           </h1>
-          {/* <p className="hidden text-xs text-zinc-400 sm:block [@media(max-height:480px)]:hidden!">{t.tagline}</p> */}
+          <ActivityInfoButton activity={mode} />
         </div>
         <div className={`flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/70 px-2.5 py-1 text-xs transition-opacity sm:px-3 sm:text-sm ${hydrated ? "" : "opacity-40"}`} aria-label={`${t.score}: ${score.correct}/${score.total}. ${t.streak}: ${score.streak}`}>
           <span className="hidden text-zinc-400 sm:inline">{t.score}</span>

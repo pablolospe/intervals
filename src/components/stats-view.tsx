@@ -5,6 +5,7 @@ import { getInterval } from "@/lib/audio/intervals-catalog";
 import { MODULES } from "@/lib/modules";
 import { useRhythm } from "@/store/rhythm-store";
 import { useTrainer, type Score } from "@/store/trainer-store";
+import { ActivityInfoButton } from "./activity-info-button";
 import { useHydrated } from "./store-hydrator";
 
 const color = (id: (typeof MODULES)[number]["id"]) => MODULES.find((m) => m.id === id)!.color;
@@ -49,7 +50,10 @@ export function StatsView() {
   return (
     <SuiteShell active="stats">
       <main data-theme="stats" className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-5 p-4 text-zinc-100 md:overflow-y-auto md:p-8">
-        <h1 className="text-2xl font-extrabold tracking-tight text-emerald-400 sm:text-3xl">resultados</h1>
+        <header className="flex items-center gap-2 sm:gap-2.5">
+          <h1 className="text-2xl font-extrabold tracking-tight text-emerald-400 sm:text-3xl">resultados</h1>
+          <ActivityInfoButton activity="stats" />
+        </header>
 
         <div className={`flex flex-col gap-5 transition-opacity ${hydrated ? "" : "opacity-40"}`}>
           <ul className="grid gap-3 sm:grid-cols-3">

@@ -1,0 +1,74 @@
+export type ActivityId = "recognize" | "sing" | "rhythm" | "stats";
+
+export interface ActivityInfo {
+  title: string;
+  subtitle: string;
+  howItWorks: readonly string[];
+  musicalSense: readonly string[];
+  tip?: string;
+}
+
+/**
+ * Explicación de la mecánica y el sentido musical de cada módulo.
+ * Centralizado acá para poder revisar o ajustar los textos en un solo lugar.
+ */
+export const ACTIVITY_INFO: Record<ActivityId, ActivityInfo> = {
+  recognize: {
+    title: "Adivinar intervalos",
+    subtitle: "Escuchá un intervalo sorpresa, reproducilo con tu voz y decí cuál es.",
+    howItWorks: [
+      "La app toca dos notas al azar: puede ir hacia arriba (ascendente) o hacia abajo (descendente).",
+      "Cantá primero la nota raíz y después la segunda nota, sosteniendo cada una hasta completar el círculo.",
+      "Al terminar de cantar, elegí la dirección y el nombre del intervalo. El puntaje depende de acertar el nombre y la dirección.",
+      "Las canciones de referencia quedan ocultas hasta que respondés para no darte pistas antes de tiempo.",
+    ],
+    musicalSense: [
+      "Reconocer intervalos de oído es la base para sacar melodías y acordes sin depender de una partitura ni de un instrumento.",
+      "Pedirte que lo cantes antes de responder no es un paso extra: al producir el salto con tu propia voz confirmás que lo escuchaste en tu oído interno (audiación) en vez de adivinar por descarte.",
+    ],
+    tip: "Si dudás entre dos intervalos, tarareá el salto en tu cabeza e intentá engancharlo con el inicio de alguna canción conocida.",
+  },
+  sing: {
+    title: "Cantar intervalos",
+    subtitle: "Elegí un intervalo puntual y entrená tu afinación con la voz.",
+    howItWorks: [
+      "Elegí el intervalo que querés practicar y si querés cantarlo ascendente (↑) o descendente (↓).",
+      "Escuchá la referencia, cantá la primera nota y después saltá a la segunda sosteniendo la afinación.",
+      "El visor muestra en tiempo real qué tan cerca estás del objetivo en cents, y el mini piano te ubica visualmente el salto.",
+      "Podés tocar cualquiera de las canciones mnémicas para escuchar el motivo y fijar cómo suena ese intervalo.",
+    ],
+    musicalSense: [
+      "Entrenar un intervalo aislado te permite construir una memoria auditiva y muscular de esa distancia exacta, tanto hacia arriba como hacia abajo.",
+      "Cuando podés cantar un intervalo afinado desde cualquier nota raíz, después te resulta mucho más fácil leer a primera vista, improvisar y afinar en grupo.",
+    ],
+    tip: "Empezá por los más estables (8va, 5ta justa, 4ta justa y 3ras) antes de pasar a 2das, 7mas y tritono.",
+  },
+  rhythm: {
+    title: "Células rítmicas",
+    subtitle: "Escuchá un compás de 4 pulsos y transcribí las figuras que sonaron.",
+    howItWorks: [
+      "Apretá «Escuchar ritmo»: vas a oír 4 clicks de cuenta previa y enseguida un compás de 4 tiempos.",
+      "Armá «Tu compás» tocando en la paleta la célula rítmica que corresponde a cada tiempo. Podés repetir el audio las veces que necesites.",
+      "Elegí entre subdivisión binaria (4/4, pulsos divididos en 2 y 4) o ternaria (12/8, pulsos divididos en 3), ajustá el tempo y activá o desactivá silencios y metrónomo.",
+      "«Nuevo ritmo» salta a otro compás pero cuenta como error y corta la racha.",
+    ],
+    musicalSense: [
+      "Los músicos no leen figuras sueltas nota por nota: leen bloques completos de un pulso (células rítmicas), igual que leés palabras enteras en vez de deletrear.",
+      "Dictar por células entrena la memoria rítmica de corto plazo y te ayuda a escuchar con precisión dónde cae cada ataque respecto del pulso.",
+    ],
+    tip: "Mientras suena el compás, marcá el pulso con el pie o la mano y cantá cada tiempo en silencio antes de tocar la paleta.",
+  },
+  stats: {
+    title: "Resultados",
+    subtitle: "Tu progreso guardado en este dispositivo para detectar qué reforzar.",
+    howItWorks: [
+      "Las tarjetas superiores muestran el porcentaje de aciertos, totales y racha actual de cada módulo por separado.",
+      "La lista «Por intervalo» combina tus intentos de Adivinar y Cantar, ordenados de menor a mayor porcentaje.",
+      "Todo se guarda de forma local en tu navegador (sin cuenta ni servidor), así que el progreso pertenece a este dispositivo.",
+    ],
+    musicalSense: [
+      "El progreso en audioperceptiva mejora mucho más rápido cuando dedicás tiempo a los intervalos que te generan confusión en lugar de repetir los que ya dominás.",
+      "Por eso los intervalos con menor porcentaje aparecen arriba: usá esa lista como guía para elegir qué practicar en «Cantar intervalos».",
+    ],
+  },
+};

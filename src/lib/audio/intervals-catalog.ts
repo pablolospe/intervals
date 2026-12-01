@@ -12,6 +12,8 @@ export interface MotifNote {
 export interface ReferenceSong {
   title: string;
   artist?: string;
+  /** Playback tempo in BPM (defaults to 100). */
+  bpm?: number;
   /** Short instrumental motif; first note is the interval's root. */
   motif: MotifNote[];
 }
@@ -91,7 +93,8 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
         {
           title: "Yesterday",
           artist: "The Beatles",
-          motif: [n(0, 1), n(-2, 2), n(0, 0.5), n(2, 0.5), n(4, 0.5), n(5, 0.5), n(4, 1)],
+          bpm: 60,
+          motif: [n(0, 0.5), n(-2, 0.25), n(-2, 3.25)],
         },
         {
           title: "Mary Had a Little Lamb",

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { cellPool, cellsFor, getCell, grade, type Subdivision } from "@/lib/rhythm/cells";
 import { RhythmPlayer } from "@/lib/rhythm/rhythm-player";
 import { BEATS, BPM_MAX, BPM_MIN, useRhythm } from "@/store/rhythm-store";
+import { ActivityInfoButton } from "../activity-info-button";
 import { useHydrated } from "../store-hydrator";
 import { CellPickerDialog } from "./cell-picker-dialog";
 import { RhythmNotation } from "./rhythm-notation";
@@ -105,10 +106,11 @@ export function RhythmTrainer() {
     <main data-theme="rhythm" className="mx-auto flex min-h-0 w-full flex-1 max-w-5xl flex-col gap-2.5 p-2.5 text-zinc-100 sm:gap-3 sm:p-4 md:overflow-hidden">
       {/* Header with Suite link, title, and live stats */}
       <header className="flex shrink-0 items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <h1 className="text-xl font-extrabold leading-tight tracking-tight text-emerald-400 sm:text-2xl">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
+          <h1 className="truncate text-xl font-extrabold leading-tight tracking-tight text-emerald-400 sm:text-2xl">
             células rítmicas
           </h1>
+          <ActivityInfoButton activity="rhythm" />
         </div>
 
         <div className={`flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/70 px-2.5 py-1 text-xs transition-opacity sm:px-3 sm:text-sm ${hydrated ? "" : "opacity-40"}`} aria-label={`Aciertos: ${stats.correct}/${stats.total}. Racha: ${stats.streak}`}>
