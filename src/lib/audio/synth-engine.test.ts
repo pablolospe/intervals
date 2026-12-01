@@ -86,4 +86,13 @@ describe("SynthEngine", () => {
     expect(oscs[3].frequency.value).toBeCloseTo(midiToFrequency(67));
     expect(total).toBeGreaterThan(1.9);
   });
+
+  it("playSequence dampens repeated pitches before re-striking", () => {
+    const { ctx, oscs } = fakeCtx();
+    const synth = new SynthEngine(ctx);
+    synth.playSequence([{ midi: 67, beats: 0.5 }, { midi: 67, beats: 1 }], 100, 10);
+    // Second note starts at 10.3; first note's oscillators must stop well before full 0.35s release (10.626).
+    expect(oscs[3].start).toHaveBeenCalledWith(10.3);
+    expect(oscs[0].stop.mock.calls[0][0]).toBeLessThan(10.35);
+  });
 });

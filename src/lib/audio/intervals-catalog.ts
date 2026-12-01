@@ -151,7 +151,7 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
         },
         {
           title: "Kumbaya",
-          motif: [n(0, 1), n(4, 1), n(7, 2), n(7, 1)],
+          motif: [n(0, 1), n(4, 1), n(7, 1.5), n(7, 0.5), n(7, 4)],
         },
       ],
       desc: [
@@ -198,12 +198,13 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
         {
           title: "Pequeña serenata nocturna",
           artist: "Mozart",
-          motif: [n(0, 1), n(-5, 0.5), n(0, 1), n(-5, 0.5), n(0, 0.5), n(4, 0.5), n(7, 1.5)],
+          bpm: 130,
+          motif: [n(0, 1.5), n(-5, 0.5), n(0, 1.5), n(-5, 0.5), n(0, 0.5), n(-5, 0.5), n(0, 0.5), n(4, 0.5), n(7, 1)],
         },
         {
           title: "Born Free",
           artist: "John Barry",
-          motif: [n(0, 2), n(-5, 2), n(-4, 0.5), n(-2, 0.5), n(0, 2)],
+          motif: [n(0, 2), n(-5, 2)],
         },
       ],
     },
@@ -217,7 +218,7 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
         {
           title: "The Simpsons",
           artist: "Danny Elfman",
-          motif: [n(0, 1), n(6, 1), n(7, 2)],
+          motif: [n(0, 1.5), n(6, 2), n(7, 3)],
         },
         {
           title: "Maria (West Side Story)",

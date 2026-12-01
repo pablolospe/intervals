@@ -83,8 +83,9 @@ export class SynthEngine {
   }
 
   /** Schedule one note at absolute context time `when`. Returns the time the sound has fully ended. */
-  playNote(midi: number, when: number, duration: number, velocity = 0.8): number {
-    const { ctx, adsr } = this;
+  playNote(midi: number, when: number, duration: number, velocity = 0.8, releaseOverride?: number): number {
+    const { ctx } = this;
+    const adsr = releaseOverride !== undefined ? { ...this.adsr, release: releaseOverride } : this.adsr;
     const freq = midiToFrequency(midi);
     const points = planEnvelope(adsr, when, duration, velocity);
     const stopAt = points[points.length - 1].time + 0.05;
@@ -143,7 +144,19 @@ export class SynthEngine {
   /** Play a sequence starting at `startAt` (default: now + small lead). Returns total length in seconds. */
   playSequence(notes: SequenceNote[], bpm = 90, startAt = this.ctx.currentTime + 0.05): number {
     const plan = planSequence(notes, bpm);
-    for (const n of plan) this.playNote(n.midi, startAt + n.start, n.duration);
+    for (let i = 0; i < plan.length; i++) {
+      const n = plan[i];
+      const next = plan[i + 1];
+      if (next && next.midi === n.midi) {
+        // Damper cut before re-striking the same pitch so repeated notes articulate clearly.
+        const gap = next.start - n.start;
+        const fastRelease = Math.min(0.035, gap * 0.2);
+        const dur = Math.max(0.02, Math.min(n.duration, gap - fastRelease - 0.015));
+        this.playNote(n.midi, startAt + n.start, dur, 0.8, fastRelease);
+      } else {
+        this.playNote(n.midi, startAt + n.start, n.duration);
+      }
+    }
     const last = plan[plan.length - 1];
     return last ? last.start + last.duration + this.adsr.release : 0;
   }
