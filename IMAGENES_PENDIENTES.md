@@ -8,32 +8,32 @@ La app muestra una imagen por **intervalo y dirección** en el cartel de resulta
 
 ## Ya tienen imagen (24 de 24)
 
-| Intervalo      | Personaje                                             | Checkear melodía                                                                 |
-| -------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Intervalo      | Personaje                                             | Checkear melodía                                                                  |
+| -------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | 2da menor asc  | Tiburón (Jaws) · John Williams                      | [ ] Tiburón (Jaws) · [ ] La Pantera Rosa                                         |
-| 2da menor desc | Ludwig van Beethoven (Para Elisa)                     | [ ] Para Elisa · [ ] Fly Me to the Moon                                          |
-| 2da mayor asc  | La torta (Cumpleaños feliz)                           | [ ] Cumpleaños feliz · [ ] Martinillo (Frère Jacques)                            |
-| 2da mayor desc | Paul McCartney · The Beatles (Yesterday)             | [x] Yesterday · [ ] Mary Had a Little Lamb                                       |
-| 3ra menor asc  | Ritchie Blackmore · Deep Purple (Smoke on the Water) | [ ] Smoke on the Water · [ ] Greensleeves · [ ] Arrullo (Canción de cuna)        |
-| 3ra menor desc | Paul McCartney · The Beatles (Hey Jude)              | [x] Hey Jude · [x] Te quiero yo (Barney)                                         |
-| 3ra mayor asc  | Louis Armstrong (When the Saints Go Marching In)      | [ ] When the Saints Go Marching In *(retocar ritmo)* · [x] Kumbaya               |
-| 3ra mayor desc | Ludwig van Beethoven (5ta Sinfonía)                  | [ ] 5ta Sinfonía · [ ] Swing Low, Sweet Chariot · [ ] Águas de Março             |
-| 4ta justa asc  | La novia (Marcha nupcial · Wagner)                    | [x] Bridal Chorus · [x] Arroz con leche                                          |
+| 2da menor desc | Ludwig van Beethoven (Para Elisa)                     | [ ] Para Elisa · [ ] Fly Me to the Moon                                           |
+| 2da mayor asc  | La torta (Cumpleaños feliz)                          | [ ] Cumpleaños feliz · [ ] Martinillo (Frère Jacques)                           |
+| 2da mayor desc | Paul McCartney · The Beatles (Yesterday)             | [x] Yesterday · [ ] Mary Had a Little Lamb                                        |
+| 3ra menor asc  | Ritchie Blackmore · Deep Purple (Smoke on the Water) | [ ] Smoke on the Water · [ ] Greensleeves · [ ] Arrullo (Canción de cuna)       |
+| 3ra menor desc | Paul McCartney · The Beatles (Hey Jude)              | [x] Hey Jude · [x] Te quiero yo (Barney)                                          |
+| 3ra mayor asc  | Louis Armstrong (When the Saints Go Marching In)      | [ ] When the Saints Go Marching In *(retocar ritmo)* · [x] Kumbaya              |
+| 3ra mayor desc | Ludwig van Beethoven (5ta Sinfonía)                  | [ ] 5ta Sinfonía · [ ] Swing Low, Sweet Chariot · [ ] Águas de Março          |
+| 4ta justa asc  | La novia (Marcha nupcial · Wagner)                   | [x] Bridal Chorus · [x] Arroz con leche                                           |
 | 4ta justa desc | Wolfgang Amadeus Mozart (Pequeña serenata nocturna)  | [x] Pequeña serenata nocturna · [x] Born Free                                    |
-| Tritono asc    | Homero Simpson · Los Simpson                         | [x] The Simpsons · [ ] Maria (West Side Story)                                   |
-| Tritono desc   | Eddie de Pearl Jam (Even Flow)                        | [x] Even Flow · [x] Black Sabbath                                                |
-| 5ta justa asc  | Luke Skywalker · Star Wars                           | [x] Star Wars · [ ] Estrellita                                                   |
-| 5ta justa desc | Pedro Picapiedra · Los Picapiedras                   | [x] Los Picapiedras · [ ] Game of Thrones                                        |
-| 6ta menor asc  | John Lennon (In My Life · The Beatles)                | [x] In My Life (intro) · [x] The Entertainer · *(Conquest of Paradise oculta)*   |
-| 6ta menor desc | Tom Jobim (Chega de Saudade)                          | [x] Chega de Saudade · [x] Love Story                                            |
+| Tritono asc    | Homero Simpson · Los Simpson                         | [x] The Simpsons · [ ] Maria (West Side Story)                                    |
+| Tritono desc   | Eddie de Pearl Jam (Even Flow)                        | [x] Even Flow · [x] Black Sabbath                                                 |
+| 5ta justa asc  | Luke Skywalker · Star Wars                           | [x] Star Wars · [ ] Estrellita                                                    |
+| 5ta justa desc | Pedro Picapiedra · Los Picapiedras                   | [x] Los Picapiedras · [ ] Game of Thrones                                         |
+| 6ta menor asc  | John Lennon (In My Life · The Beatles)               | [x] In My Life (intro) · [x] The Entertainer · *(Conquest of Paradise oculta)* |
+| 6ta menor desc | Tom Jobim (Chega de Saudade)                          | [x] Chega de Saudade · [x] Love Story                                             |
 | 6ta mayor asc  | Carlos Gardel (El día que me quieras)                | [x] El día que me quieras · [x] My Way                                           |
-| 6ta mayor desc | Thom Yorke · Radiohead (No Surprises)                | [x] No Surprises · [x] Nobody Knows the Trouble I've Seen                        |
-| 7ma menor asc  | Agnetha de ABBA (The Winner Takes It All)             | [x] The Winner Takes It All · [ ] Somewhere (West Side Story)                    |
+| 6ta mayor desc | Thom Yorke · Radiohead (No Surprises)                | [x] No Surprises · [x] Nobody Knows the Trouble I've Seen                         |
+| 7ma menor asc  | Agnetha de ABBA (The Winner Takes It All)             | [x] The Winner Takes It All · [ ] Somewhere (West Side Story)                     |
 | 7ma menor desc | George Gershwin (An American in Paris)                | [x] An American in Paris · [ ] Watermelon Man · [ ] Blanca Navidad               |
-| 7ma mayor asc  | Morten Harket · a-ha (Take On Me)                    | [x] Take On Me · [ ] Superman                                                    |
-| 7ma mayor desc | Cole Porter (I Love You)                              | [x] I Love You · [ ] Have Yourself a Merry Little Christmas                      |
-| 8va justa asc  | Judy Garland (Somewhere Over the Rainbow)             | [ ] Somewhere Over the Rainbow · [x] Singin' in the Rain                         |
-| 8va justa desc | León Gieco (Todos los días un poco)                 | [x] Todos los días un poco · [ ] Doogie Howser, M.D. · [ ] Willow Weep for Me    |
+| 7ma mayor asc  | Morten Harket · a-ha (Take On Me)                    | [x] Take On Me · [ ] Superman                                                     |
+| 7ma mayor desc | Cole Porter (I Love You)                              | [x] I Love You · [ ] Have Yourself a Merry Little Christmas                       |
+| 8va justa asc  | Judy Garland (Somewhere Over the Rainbow)             | [ ] Somewhere Over the Rainbow · [x] Singin' in the Rain                          |
+| 8va justa desc | León Gieco (Todos los días un poco)                 | [x] Todos los días un poco · [ ] Doogie Howser, M.D. · [ ] Willow Weep for Me   |
 
 ## Faltan (0)
 
@@ -49,103 +49,118 @@ Lista completa de canciones configuradas en `src/lib/audio/intervals-catalog.ts`
 - **Pendientes de revisión:** 25 / 52
 
 ### 1. 2da menor
+
 - **Ascendente (`m2-asc`):**
-  - [ ] **Tiburón (Jaws)** — John Williams
+  - [X] **Tiburón (Jaws)** — John Williams
   - [ ] **La Pantera Rosa** — Henry Mancini
 - **Descendente (`m2-desc`):**
   - [ ] **Para Elisa** — Ludwig van Beethoven
   - [ ] **Fly Me to the Moon** — Frank Sinatra
 
 ### 2. 2da mayor
+
 - **Ascendente (`M2-asc`):**
   - [ ] **Cumpleaños feliz**
   - [ ] **Martinillo (Frère Jacques)**
 - **Descendente (`M2-desc`):**
-  - [x] **Yesterday** — The Beatles
+  - [X] **Yesterday** — The Beatles
   - [ ] **Mary Had a Little Lamb**
 
 ### 3. 3ra menor
+
 - **Ascendente (`m3-asc`):**
   - [ ] **Smoke on the Water** — Deep Purple
   - [ ] **Greensleeves**
   - [ ] **Arrullo (Canción de cuna)** — Johannes Brahms
 - **Descendente (`m3-desc`):**
-  - [x] **Hey Jude** — The Beatles
-  - [x] **Te quiero yo (Barney)**
+  - [X] **Hey Jude** — The Beatles
+  - [X] **Te quiero yo (Barney)**
 
 ### 4. 3ra mayor
+
 - **Ascendente (`M3-asc`):**
   - [ ] **When the Saints Go Marching In** — Louis Armstrong *(retocar ritmo — prioridad baja)*
-  - [x] **Kumbaya**
+  - [X] **Kumbaya**
 - **Descendente (`M3-desc`):**
   - [ ] **5ta Sinfonía** — Ludwig van Beethoven
   - [ ] **Swing Low, Sweet Chariot**
   - [ ] **Águas de Março** — Tom Jobim
 
 ### 5. 4ta justa
+
 - **Ascendente (`P4-asc`):**
-  - [x] **Bridal Chorus (Here Comes the Bride)** — Richard Wagner
-  - [x] **Arroz con leche**
+  - [X] **Bridal Chorus (Here Comes the Bride)** — Richard Wagner
+  - [X] **Arroz con leche**
 - **Descendente (`P4-desc`):**
-  - [x] **Pequeña serenata nocturna** — Wolfgang Amadeus Mozart
-  - [x] **Born Free** — John Barry
+  - [X] **Pequeña serenata nocturna** — Wolfgang Amadeus Mozart
+  - [X] **Born Free** — John Barry
 
 ### 6. Tritono
+
 - **Ascendente (`TT-asc`):**
-  - [x] **The Simpsons** — Danny Elfman
+  - [X] **The Simpsons** — Danny Elfman
   - [ ] **Maria (West Side Story)** — Leonard Bernstein
 - **Descendente (`TT-desc`):**
-  - [x] **Even Flow** — Pearl Jam
-  - [x] **Black Sabbath** — Black Sabbath
+  - [X] **Even Flow** — Pearl Jam
+  - [X] **Black Sabbath** — Black Sabbath
 
 ### 7. 5ta justa
+
 - **Ascendente (`P5-asc`):**
-  - [x] **Star Wars (Main Theme)** — John Williams
-  - [ ] **Estrellita (Twinkle Twinkle)**
+  - [X] **Star Wars (Main Theme)** — John Williams
+  - [X] **Estrellita (Twinkle Twinkle)**
 - **Descendente (`P5-desc`):**
-  - [x] **Los Picapiedras**
+  - [X] **Los Picapiedras**
   - [ ] **Game of Thrones** — Ramin Djawadi
 
 ### 8. 6ta menor
+
 - **Ascendente (`m6-asc`):**
-  - [x] **In My Life (intro)** — The Beatles
-  - [x] **The Entertainer** — Scott Joplin
+
+  - [X] **In My Life (intro)** — The Beatles
+  - [X] **The Entertainer** — Scott Joplin
+
   - ~~**Conquest of Paradise** — Vangelis~~ *(oculta por ahora)*
 - **Descendente (`m6-desc`):**
-  - [x] **Chega de Saudade** — Tom Jobim
-  - [x] **Love Story (Where Do I Begin)** — Francis Lai
+
+  - [X] **Chega de Saudade** — Tom Jobim
+  - [X] **Love Story (Where Do I Begin)** — Francis Lai
 
 ### 9. 6ta mayor
+
 - **Ascendente (`M6-asc`):**
-  - [x] **El día que me quieras** — Carlos Gardel
-  - [x] **My Way** — Frank Sinatra
+  - [X] **El día que me quieras** — Carlos Gardel
+  - [X] **My Way** — Frank Sinatra
 - **Descendente (`M6-desc`):**
-  - [x] **No Surprises** — Radiohead
-  - [x] **Nobody Knows the Trouble I've Seen**
+  - [X] **No Surprises** — Radiohead
+  - [X] **Nobody Knows the Trouble I've Seen**
 
 ### 10. 7ma menor
+
 - **Ascendente (`m7-asc`):**
-  - [x] **The Winner Takes It All** — ABBA
+  - [X] **The Winner Takes It All** — ABBA
   - [ ] **Somewhere (West Side Story)** — Leonard Bernstein
 - **Descendente (`m7-desc`):**
-  - [x] **An American in Paris** — George Gershwin
+  - [X] **An American in Paris** — George Gershwin
   - [ ] **Watermelon Man** — Herbie Hancock
   - [ ] **Blanca Navidad (White Christmas)** — Irving Berlin
 
 ### 11. 7ma mayor
+
 - **Ascendente (`M7-asc`):**
-  - [x] **Take On Me** — a-ha
+  - [X] **Take On Me** — a-ha
   - [ ] **Superman (Love Theme)** — John Williams
 - **Descendente (`M7-desc`):**
-  - [x] **I Love You** — Cole Porter
+  - [X] **I Love You** — Cole Porter
   - [ ] **Have Yourself a Merry Little Christmas**
 
 ### 12. 8va justa
+
 - **Ascendente (`P8-asc`):**
-  - [ ] **Somewhere Over the Rainbow** — Judy Garland
-  - [x] **Singin' in the Rain** — Gene Kelly
+  - [X] **Somewhere Over the Rainbow** — Judy Garland
+  - [ ] **Singin' in the Rain** — Gene Kelly
 - **Descendente (`P8-desc`):**
-  - [x] **Todos los días un poco** — León Gieco
+  - [X] **Todos los días un poco** — León Gieco
   - [ ] **Doogie Howser, M.D.** — Mike Post
   - [ ] **Willow Weep for Me** — Ann Ronell
 

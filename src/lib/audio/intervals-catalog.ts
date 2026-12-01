@@ -432,8 +432,9 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
         {
           title: "Singin' in the Rain",
           artist: "Gene Kelly",
-          // Do, Do(agudo, largo), la, sol, fa, re
-          motif: [n(0, 0.75), n(12, 2), n(9, 0.75), n(7, 0.75), n(5, 0.75), n(2, 2)],
+          bpm: 116,
+          // Swing (2/3 + 1/3): negra(1) | blanca+corchea(2.67), corchea(0.33), corchea(0.67), corchea(0.33) | blanca(2)
+          motif: [n(0, 1), n(12, 2.67), n(9, 0.33), n(7, 0.67), n(5, 0.33), n(2, 2)],
         },
       ],
       desc: [
