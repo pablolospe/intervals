@@ -3,8 +3,8 @@ import type { SequenceNote } from "./synth-engine";
 export type Direction = "asc" | "desc";
 
 export interface MotifNote {
-  /** Semitones relative to the motif's first note (the exercise root). */
-  offset: number;
+  /** Semitones relative to the motif's first note (the exercise root), or `null` for a rest. */
+  offset: number | null;
   /** Duration in beats. */
   beats: number;
 }
@@ -41,6 +41,7 @@ export interface BaseInterval {
 }
 
 const n = (offset: number, beats = 1): MotifNote => ({ offset, beats });
+const r = (beats: number): MotifNote => ({ offset: null, beats });
 
 export const BASE_INTERVALS: readonly BaseInterval[] = [
   {
@@ -296,12 +297,15 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
         {
           title: "Chega de Saudade",
           artist: "Tom Jobim",
-          motif: [n(0, 1.5), n(-8, 2), n(-7, 1), n(-8, 2)],
+          bpm: 72,
+          // do(1), mi(1), la(1), silencio(0.25), do(0.5), si(1.25), fa#(1)
+          motif: [n(0, 1), n(-8, 1), n(-3, 1), r(0.25), n(0, 0.5), n(-1, 1.25), n(-6, 1)],
         },
         {
           title: "Love Story (Where Do I Begin)",
           artist: "Francis Lai",
-          motif: [n(0, 1.5), n(-8, 2.5)],
+          bpm: 70,
+          motif: [n(0, 0.5), n(-8, 0.5), n(-8, 0.5), n(0, 0.5), n(0, 2)],
         },
       ],
     },
@@ -493,7 +497,7 @@ export function intervalNotes(def: IntervalDef, rootMidi: number, beats = 1.5): 
 /** Song motif transposed so its first note is `rootMidi`. */
 export function motifNotes(def: IntervalDef, rootMidi: number, songIndex = 0): SequenceNote[] {
   const song = def.songs[songIndex] ?? def.song;
-  return song.motif.map((m) => ({ midi: rootMidi + m.offset, beats: m.beats }));
+  return song.motif.map((m) => ({ midi: m.offset === null ? null : rootMidi + m.offset, beats: m.beats }));
 }
 
 /**

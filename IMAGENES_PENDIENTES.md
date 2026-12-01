@@ -25,7 +25,7 @@ La app muestra una imagen por **intervalo y dirección** en el cartel de resulta
 | 5ta justa asc  | Luke Skywalker · Star Wars                           | [x] Star Wars · [ ] Estrellita                                                   |
 | 5ta justa desc | Pedro Picapiedra · Los Picapiedras                   | [x] Los Picapiedras · [ ] Game of Thrones                                        |
 | 6ta menor asc  | John Lennon (In My Life · The Beatles)                | [x] In My Life (intro) · [x] The Entertainer · *(Conquest of Paradise oculta)*   |
-| 6ta menor desc | Tom Jobim (Chega de Saudade)                          | [ ] Chega de Saudade · [ ] Love Story                                            |
+| 6ta menor desc | Tom Jobim (Chega de Saudade)                          | [x] Chega de Saudade · [x] Love Story                                            |
 | 6ta mayor asc  | Carlos Gardel (El día que me quieras)                | [x] El día que me quieras · [x] My Way                                           |
 | 6ta mayor desc | Thom Yorke · Radiohead (No Surprises)                | [x] No Surprises · [x] Nobody Knows the Trouble I've Seen                        |
 | 7ma menor asc  | Agnetha de ABBA (The Winner Takes It All)             | [x] The Winner Takes It All · [ ] Somewhere (West Side Story)                    |
@@ -45,8 +45,8 @@ Los 24 intervalos ya tienen su personaje cargado.
 
 Lista completa de canciones configuradas en `src/lib/audio/intervals-catalog.ts` para auditar auditivamente y ajustar notas/ritmo.
 
-- **Revisadas y confirmadas:** 25 / 52
-- **Pendientes de revisión:** 27 / 52
+- **Revisadas y confirmadas:** 27 / 52
+- **Pendientes de revisión:** 25 / 52
 
 ### 1. 2da menor
 - **Ascendente (`m2-asc`):**
@@ -112,8 +112,8 @@ Lista completa de canciones configuradas en `src/lib/audio/intervals-catalog.ts`
   - [x] **The Entertainer** — Scott Joplin
   - ~~**Conquest of Paradise** — Vangelis~~ *(oculta por ahora)*
 - **Descendente (`m6-desc`):**
-  - [ ] **Chega de Saudade** — Tom Jobim
-  - [ ] **Love Story (Where Do I Begin)** — Francis Lai
+  - [x] **Chega de Saudade** — Tom Jobim
+  - [x] **Love Story (Where Do I Begin)** — Francis Lai
 
 ### 9. 6ta mayor
 - **Ascendente (`M6-asc`):**

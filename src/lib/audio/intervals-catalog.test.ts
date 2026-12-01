@@ -14,12 +14,15 @@ describe("catalog", () => {
   });
 
   it("every song opens with its interval (after any repeated root notes)", () => {
-    for (const i of INTERVALS) expect(i.song.motif.find((m) => m.offset !== 0)?.offset).toBe(signedSemitones(i));
+    for (const i of INTERVALS) {
+      expect(i.song.motif.find((m) => m.offset !== null && m.offset !== 0)?.offset).toBe(signedSemitones(i));
+    }
   });
 
   it("the motif contains the interval jump for every entry", () => {
     for (const i of INTERVALS) {
-      const jumps = i.song.motif.slice(1).map((m, k) => m.offset - i.song.motif[k].offset);
+      const pitched = i.song.motif.filter((m): m is { offset: number; beats: number } => m.offset !== null);
+      const jumps = pitched.slice(1).map((m, k) => m.offset - pitched[k].offset);
       expect(jumps).toContain(signedSemitones(i));
     }
   });

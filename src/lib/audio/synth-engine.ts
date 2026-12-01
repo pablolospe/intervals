@@ -38,7 +38,8 @@ export function planEnvelope(adsr: Adsr, start: number, duration: number, peak =
 }
 
 export interface SequenceNote {
-  midi: number;
+  /** MIDI pitch, or `null` for a rest. */
+  midi: number | null;
   beats: number;
 }
 
@@ -52,12 +53,13 @@ export interface ScheduledNote {
 export function planSequence(notes: SequenceNote[], bpm: number, articulation = 0.92): ScheduledNote[] {
   const beat = 60 / bpm;
   let t = 0;
-  return notes.map((n) => {
+  const out: ScheduledNote[] = [];
+  for (const n of notes) {
     const slot = n.beats * beat;
-    const out = { midi: n.midi, start: t, duration: slot * articulation };
+    if (n.midi !== null) out.push({ midi: n.midi, start: t, duration: slot * articulation });
     t += slot;
-    return out;
-  });
+  }
+  return out;
 }
 
 export interface SynthOptions {

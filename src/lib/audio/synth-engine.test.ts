@@ -36,6 +36,14 @@ describe("planSequence", () => {
       { midi: 64, start: 0.5, duration: 1 },
     ]);
   });
+
+  it("advances time across rests without scheduling a note", () => {
+    const s = planSequence([{ midi: 60, beats: 1 }, { midi: null, beats: 0.5 }, { midi: 64, beats: 1 }], 60, 1);
+    expect(s).toEqual([
+      { midi: 60, start: 0, duration: 1 },
+      { midi: 64, start: 1.5, duration: 1 },
+    ]);
+  });
 });
 
 function fakeCtx() {
