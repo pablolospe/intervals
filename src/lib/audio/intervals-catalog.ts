@@ -338,7 +338,9 @@ export const BASE_INTERVALS: readonly BaseInterval[] = [
         },
         {
           title: "Nobody Knows the Trouble I've Seen",
-          motif: [n(0, 0.75), n(-9, 1.25), n(-7, 0.5), n(-4, 1.5)],
+          bpm: 76,
+          // mi(0.5), sol(1), la(0.5), do(2) — "No-bo-dy knows"
+          motif: [n(0, 0.5), n(-9, 1), n(-7, 0.5), n(-4, 2)],
         },
       ],
     },
