@@ -22,35 +22,11 @@ function MeterArt({ className = "" }: { className?: string }) {
   );
 }
 
-function ScoreArt({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 200 160" aria-hidden className={`select-none ${className}`}>
-      <g strokeLinecap="round" strokeLinejoin="round">
-        <line x1="25" y1="45" x2="175" y2="45" stroke="#52525b" strokeWidth="3" />
-        <line x1="25" y1="65" x2="175" y2="65" stroke="#52525b" strokeWidth="3" />
-        <line x1="25" y1="85" x2="175" y2="85" stroke="#52525b" strokeWidth="3" />
-        <line x1="25" y1="105" x2="175" y2="105" stroke="#52525b" strokeWidth="3" />
-        <line x1="25" y1="125" x2="175" y2="125" stroke="#52525b" strokeWidth="3" />
-        <ellipse cx="65" cy="105" rx="11" ry="8" transform="rotate(-20 65 105)" fill="#38bdf8" />
-        <line x1="75" y1="102" x2="75" y2="52" stroke="#38bdf8" strokeWidth="4" />
-        <ellipse cx="120" cy="85" rx="11" ry="8" transform="rotate(-20 120 85)" fill="#818cf8" />
-        <line x1="130" y1="82" x2="130" y2="38" stroke="#818cf8" strokeWidth="4" />
-        <line x1="75" y1="52" x2="130" y2="38" stroke="#818cf8" strokeWidth="6" />
-      </g>
-    </svg>
-  );
-}
-
 const UPCOMING = [
   {
     title: "Reconocer tipos de compases",
     desc: "Binarios (2/4, 3/4, 4/4) · ternarios (6/8, 9/8, 12/8) · irregulares (5/4, 7/4…)",
     art: MeterArt,
-  },
-  {
-    title: "Partitura",
-    desc: "Lectura musical en pentagrama, notas y figuras paso a paso.",
-    art: ScoreArt,
   },
 ] as const;
 
@@ -76,13 +52,13 @@ export default function Home() {
           })}
         </ul>
         <section aria-label="Próximos módulos" className="mx-auto mt-4 max-w-5xl md:mt-6 xl:max-w-6xl">
-          <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:pb-0">
+          <ul className={`flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:gap-4 md:overflow-visible md:pb-0 ${UPCOMING.length > 1 ? "md:grid-cols-2" : "md:grid-cols-1"}`}>
             {UPCOMING.map((item) => {
               const UpcomingArt = item.art;
               return (
                 <li
                   key={item.title}
-                  className="w-[82%] shrink-0 snap-center md:w-auto"
+                  className={UPCOMING.length > 1 ? "w-[82%] shrink-0 snap-center md:w-auto" : "w-full"}
                 >
                   <div className="flex h-full flex-col items-center justify-between gap-4 rounded-[2.5rem] border-2 border-dashed border-zinc-700/80 bg-zinc-900/40 p-6 text-center md:flex-row md:items-center md:justify-between md:rounded-3xl md:p-5 md:text-left xl:p-6">
                     <UpcomingArt className="h-40 w-full md:hidden" />

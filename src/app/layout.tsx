@@ -17,9 +17,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://burpears.vercel.app"),
   title: "BurpEars — entrená tus orejas",
-  description: "Entrená el oído: reconocé y cantá intervalos, y dictá células rítmicas.",
+  description: "Entrená el oído: reconocé y cantá intervalos con canciones de referencia, y dictá células rítmicas.",
   applicationName: "BurpEars",
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    url: "/",
+    siteName: "BurpEars",
+    title: "BurpEars — entrená tus orejas",
+    description: "Entrená el oído: reconocé y cantá intervalos con canciones de referencia, y dictá células rítmicas.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BurpEars — entrená tus orejas",
+    description: "Entrená el oído: reconocé y cantá intervalos con canciones de referencia, y dictá células rítmicas.",
+  },
   // iOS "Add to Home Screen". An opaque bar ("black") keeps the page below the status bar, so no safe-area padding is needed.
   appleWebApp: { capable: true, title: "BurpEars", statusBarStyle: "black" },
   formatDetection: { telephone: false },
