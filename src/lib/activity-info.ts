@@ -1,4 +1,4 @@
-export type ActivityId = "recognize" | "sing" | "rhythm" | "stats" | "learn-intervals";
+export type ActivityId = "recognize" | "sing" | "rhythm" | "stats" | "learn-intervals" | "chords" | "learn-chords";
 
 export interface ActivityInfo {
   title: string;
@@ -84,5 +84,32 @@ export const ACTIVITY_INFO: Record<ActivityId, ActivityInfo> = {
       "Comparar el mismo intervalo hacia arriba y hacia abajo ayuda a evitar una confusión muy común: una 5ta justa subiendo suena muy distinta a una 5ta justa bajando.",
     ],
     tip: "Cuando termines de escuchar uno que te cuesta, usá el botón «Practicar este intervalo» para pasar directo a Cantar intervalos.",
+  },
+  chords: {
+    title: "Acordes tríadas",
+    subtitle: "Escuchá un acorde de 3 notas y reconocé si es Mayor, menor, Disminuido o Aumentado.",
+    howItWorks: [
+      "Apretá «Escuchar acorde» para oír una tríada en bloque desde una raíz al azar.",
+      "Podés tocar «Arpegiar» las veces que quieras: es una ayuda libre para escuchar las 3 notas separadas sin perder racha.",
+      "Alcanzá 10 aciertos seguidos para desbloquear el siguiente nivel, o activá y desactivá tipos de acorde con los chips de arriba.",
+      "Si fallás, podés comparar tu respuesta contra el acorde correcto y verlo marcado en el piano.",
+    ],
+    musicalSense: [
+      "Una tríada son dos terceras apiladas. Cambiar apenas un semitono en la 3ra o en la 5ta transforma por completo el color emocional del acorde.",
+      "Reconocer la cualidad de un acorde de oído te permite sacar progresiones de canciones mucho más rápido y entender qué está pasando armónicamente.",
+    ],
+    tip: "Si dudás entre menor y disminuido, escuchá la nota más aguda (la 5ta): en el disminuido se siente apretada y pide resolver.",
+  },
+  "learn-chords": {
+    title: "Aprender acordes",
+    subtitle: "Explorá cómo se construyen las 4 tríadas, escuchalas en bloque o arpegiadas y comparalas.",
+    howItWorks: [
+      "Tocá cualquiera de las 4 tarjetas (Mayor, menor, Disminuido, Aumentado) para escucharla y ver sus intervalos.",
+      "Cambiá la nota raíz para comprobar que el color de cada tríada se mantiene desde cualquier altura.",
+      "Usá «Comparar Mayor vs menor» para notar cómo cambia el carácter moviendo solo una tecla.",
+    ],
+    musicalSense: [
+      "Entender las tríadas como bloques de terceras (+4/+3, +3/+4, +3/+3, +4/+4) conecta el oído con el teclado y hace que armar cualquier acorde sea mecánico.",
+    ],
   },
 };

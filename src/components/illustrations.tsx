@@ -35,3 +35,19 @@ export function StatsArt({ className }: Props) {
     </svg>
   );
 }
+
+/** Stacked triad chord notes in the suite's orange (#ff8a3d). */
+export function ChordsArt({ className }: Props) {
+  return (
+    <svg viewBox="0 0 200 160" aria-hidden className={`select-none ${className ?? ""}`}>
+      <g strokeLinecap="round" strokeLinejoin="round">
+        <ellipse cx="100" cy="122" rx="46" ry="18" fill="#fdba74" stroke="#b45309" strokeWidth="5" />
+        <ellipse cx="100" cy="84" rx="46" ry="18" fill="#ff8a3d" stroke="#b45309" strokeWidth="5" />
+        <ellipse cx="100" cy="46" rx="46" ry="18" fill="#fb923c" stroke="#b45309" strokeWidth="5" />
+        <text x="100" y="51" textAnchor="middle" fill="#18181b" fontSize="16" fontWeight="800">5ta</text>
+        <text x="100" y="89" textAnchor="middle" fill="#18181b" fontSize="16" fontWeight="800">3ra</text>
+        <text x="100" y="127" textAnchor="middle" fill="#18181b" fontSize="16" fontWeight="800">1ra</text>
+      </g>
+    </svg>
+  );
+}

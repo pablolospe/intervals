@@ -2,6 +2,7 @@ export const MODULES = [
   { id: "sing", href: "/intervalos/cantar", title: "Cantar intervalos", desc: "Elegí un intervalo, apoyate en canciones de referencia y entrená con tu voz.", color: "#f4726f", cta: "Comenzar" },
   { id: "recognize", href: "/intervalos/adivinar", title: "Adivinar intervalos", desc: "Escuchá un intervalo sorpresa, cantalo y adiviná cuál es con canciones de referencia.", color: "#14d6cc", cta: "Comenzar" },
   { id: "rhythm", href: "/ritmo", title: "Células rítmicas", desc: "Escuchá un compás y adiviná las 4 células rítmicas que sonaron.", color: "#ffcf3f", cta: "Comenzar" },
+  { id: "chords", href: "/acordes", title: "Acordes tríadas", desc: "Distinguí de oído acordes mayores, menores, disminuidos y aumentados.", color: "#ff8a3d", cta: "Comenzar" },
   { id: "stats", href: "/resultados", title: "Resultados", desc: "Mirá tu progreso y en qué intervalos te cuesta más.", color: "#a78bfa", cta: "Ver resultados" },
 ] as const;
 
@@ -11,6 +12,14 @@ export const LEARN_MODULES = [
     href: "/aprender/intervalos",
     title: "Biblioteca de intervalos",
     desc: "Escuchá los 12 intervalos, sus personajes y las 51 canciones de referencia, sin puntaje ni apuro.",
+    color: "#38bdf8",
+    cta: "Explorar",
+  },
+  {
+    id: "learn-chords",
+    href: "/aprender/acordes",
+    title: "Acordes tríadas",
+    desc: "Escuchá cómo se forman Mayor, menor, Disminuido y Aumentado en el piano y comparalos.",
     color: "#38bdf8",
     cta: "Explorar",
   },

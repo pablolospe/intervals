@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { EarArt, MouthArt, RhythmArt, StatsArt } from "@/components/illustrations";
+import { ChordsArt, EarArt, MouthArt, RhythmArt, StatsArt } from "@/components/illustrations";
 import { SuiteShell } from "@/components/suite-shell";
 import { LEARN_MODULES, MODULES } from "@/lib/modules";
 
 export const metadata = { title: "BurpEars — entrená tus orejas" };
 
-const ART = { recognize: EarArt, sing: MouthArt, rhythm: RhythmArt, stats: StatsArt } as const;
+const ART = { recognize: EarArt, sing: MouthArt, rhythm: RhythmArt, chords: ChordsArt, stats: StatsArt } as const;
 
 function MeterArt({ className = "" }: { className?: string }) {
   return (
@@ -31,11 +31,14 @@ const UPCOMING = [
 ] as const;
 
 export default function Home() {
+  const practiceModules = MODULES.filter((m) => m.id !== "stats");
+  const statsModule = MODULES.find((m) => m.id === "stats")!;
+
   return (
     <SuiteShell>
       <main className="flex-1 px-4 pb-10 md:overflow-y-auto md:px-8 md:py-8">
         <ul className="mx-auto flex max-w-5xl snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-2 md:overflow-visible xl:max-w-6xl xl:grid-cols-4">
-          {MODULES.map((m) => {
+          {practiceModules.map((m) => {
             const Art = ART[m.id];
             return (
               <li key={m.id} className="w-[82%] shrink-0 snap-center md:w-auto">
@@ -77,6 +80,25 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section aria-label="Resultados" className="mx-auto mt-4 max-w-5xl md:mt-6 xl:max-w-6xl">
+          <div className="flex flex-col items-center justify-between gap-4 rounded-[2.5rem] border-2 border-violet-400/30 bg-[#0b0c10] p-6 text-center md:flex-row md:rounded-3xl md:p-5 md:text-left xl:p-6">
+            <div className="flex flex-col items-center gap-3 md:flex-row md:gap-4">
+              <StatsArt className="h-14 w-16 shrink-0" />
+              <div className="flex flex-col items-center gap-1 md:items-start">
+                <h2 className="text-2xl font-extrabold text-white sm:text-xl">{statsModule.title}</h2>
+                <p className="text-sm text-zinc-300">{statsModule.desc}</p>
+              </div>
+            </div>
+            <Link
+              href={statsModule.href}
+              style={{ background: statsModule.color }}
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold text-zinc-950 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:w-auto md:px-5 md:py-2.5 md:text-sm"
+            >
+              {statsModule.cta} <span aria-hidden>→</span>
+            </Link>
+          </div>
         </section>
 
         <section aria-label="Próximos módulos" className="mx-auto mt-4 max-w-5xl md:mt-6 xl:max-w-6xl">

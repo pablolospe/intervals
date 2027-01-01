@@ -11,6 +11,7 @@ export function ActivityInfoButton({ activity }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const info = ACTIVITY_INFO[activity];
+  if (!info) return null;
 
   const open = () => {
     const d = ref.current;

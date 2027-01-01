@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useSyncExternalStore } from "react";
+import { useChords } from "@/store/chord-store";
 import { useRhythm } from "@/store/rhythm-store";
 import { useTrainer } from "@/store/trainer-store";
 
@@ -12,6 +13,7 @@ export function StoreHydrator() {
   useEffect(() => {
     void useTrainer.persist.rehydrate();
     void useRhythm.persist.rehydrate();
+    void useChords.persist.rehydrate();
     // Ask the browser not to evict our data when it is short on space. Best effort: ignore refusals.
     void navigator.storage?.persist?.().catch(() => {});
   }, []);
@@ -21,13 +23,18 @@ export function StoreHydrator() {
 function subscribe(onChange: () => void) {
   const offTrainer = useTrainer.persist.onFinishHydration(onChange);
   const offRhythm = useRhythm.persist.onFinishHydration(onChange);
+  const offChords = useChords.persist.onFinishHydration(onChange);
   return () => {
     offTrainer();
     offRhythm();
+    offChords();
   };
 }
 
-const isHydrated = () => useTrainer.persist.hasHydrated() && useRhythm.persist.hasHydrated();
+const isHydrated = () =>
+  useTrainer.persist.hasHydrated() &&
+  useRhythm.persist.hasHydrated() &&
+  useChords.persist.hasHydrated();
 
 /** False on the server and until the saved progress has been loaded; use it to avoid flashing zeros. */
 export function useHydrated(): boolean {

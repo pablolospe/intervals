@@ -64,6 +64,12 @@ body {
   --accent-edge: #0369a1;
 }
 
+[data-theme="chords"] {
+  --color-emerald-100: #ffedd5; --color-emerald-200: #fed7aa; --color-emerald-300: #fdba74;
+  --color-emerald-400: #ff8a3d; --color-emerald-500: #f97316; --color-emerald-600: #ea580c;
+  --accent-edge: #b45309;
+}
+
 @keyframes pop {
   0% { transform: scale(0.6) rotate(-12deg); }
   60% { transform: scale(1.25) rotate(8deg); }
