@@ -1,4 +1,15 @@
-export type ActivityId = "recognize" | "sing" | "rhythm" | "stats" | "learn-intervals" | "chords" | "learn-chords" | "scales" | "learn-scales";
+export type ActivityId =
+  | "recognize"
+  | "sing"
+  | "rhythm"
+  | "stats"
+  | "learn-intervals"
+  | "chords"
+  | "learn-chords"
+  | "scales"
+  | "learn-scales"
+  | "degrees"
+  | "learn-degrees";
 
 export interface ActivityInfo {
   title: string;
@@ -137,6 +148,33 @@ export const ACTIVITY_INFO: Record<ActivityId, ActivityInfo> = {
     ],
     musicalSense: [
       "Comparar la menor natural con la menor armónica hace evidente el salto de tono y medio (T+S) característico del 7mo grado sensible.",
+    ],
+  },
+  degrees: {
+    title: "Grados I · IV · V",
+    subtitle: "Escuchá una secuencia de acordes en una tonalidad y reconocé si son I, IV o V.",
+    howItWorks: [
+      "Antes de cada secuencia suena una cadencia corta (I – IV – V – I) para fijar la tonalidad en tu oído.",
+      "Completá cada casillero eligiendo I (casa), IV (paseo) o V (tensión). Podés repetir o volver a oír la cadencia cuando quieras.",
+      "En los niveles 1 a 3 son 4 acordes (1 por compás); en el Nivel 4 son 6 acordes en 2 compases con ritmo negra · negra · blanca (×2).",
+      "Si fallás, podés comparar tu secuencia contra la correcta.",
+    ],
+    musicalSense: [
+      "Sin contexto tonal, I, IV y V son simplemente tres acordes mayores iguales. Lo que cambia es su función: reposo (I), apertura (IV) y tensión que pide resolver (V).",
+      "Entrenar oído funcional te permite sacar canciones enteras de oído y transportarlas a cualquier tonalidad.",
+    ],
+    tip: "Prestá atención al bajo: el salto de I a IV sube una 4ta justa y el de I a V sube una 5ta justa.",
+  },
+  "learn-degrees": {
+    title: "Aprender grados I · IV · V",
+    subtitle: "Escuchá el rol funcional de la tónica (I), subdominante (IV) y dominante (V) en distintas tonalidades.",
+    howItWorks: [
+      "Elegí una tonalidad (Do, Sol, Fa o Re mayor) y tocá la cadencia I–IV–V–I para fijar el centro tonal.",
+      "Tocá cada grado por separado para sentir su estabilidad o tensión.",
+      "Probá las progresiones de ejemplo (incluyendo el ritmo negra · negra · blanca ×2 del Nivel 4).",
+    ],
+    musicalSense: [
+      "Miles de canciones populares, rock, folk y blues se construyen sobre I, IV y V. Escuchar su relación funcional es el primer paso del oído armónico.",
     ],
   },
 };

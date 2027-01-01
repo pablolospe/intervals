@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LEARN_MODULES, MODULES } from "@/lib/modules";
 
 export function Logo({ className = "" }: { className?: string }) {
@@ -22,6 +22,20 @@ export function Logo({ className = "" }: { className?: string }) {
 /** Mobile top bar with a hamburger menu + desktop sidebar. */
 export function SuiteShell({ children, active }: { children: React.ReactNode; active?: string }) {
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   const practiceModules = MODULES.filter((m) => m.id !== "stats");
   const statsModule = MODULES.find((m) => m.id === "stats")!;
   const nav = (
@@ -64,17 +78,58 @@ export function SuiteShell({ children, active }: { children: React.ReactNode; ac
       <div className="flex min-h-0 min-w-0 flex-col">
         <header className="sticky top-0 z-40 flex items-center justify-between border-b border-zinc-800/60 bg-[#0b0c10]/90 px-4 py-3 backdrop-blur md:hidden">
           <Logo />
-          <button aria-label="Menú" aria-expanded={open} onClick={() => setOpen(!open)} className="rounded-full p-2 text-zinc-200 hover:bg-zinc-800">
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={open}
+            aria-controls="mobile-nav-menu"
+            onClick={() => setOpen((prev) => !prev)}
+            className="rounded-full p-2 text-zinc-200 transition-colors hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14d6cc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0c10] motion-reduce:transition-none"
+          >
+            <span aria-hidden="true" className="relative flex h-6 w-6 items-center justify-center">
+              <span
+                className={`absolute block h-0.5 w-4 rounded-full bg-current transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                  open ? "translate-y-0 rotate-45" : "-translate-y-[5px]"
+                }`}
+              />
+              <span
+                className={`absolute block h-0.5 w-4 rounded-full bg-current transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                  open ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
+                }`}
+              />
+              <span
+                className={`absolute block h-0.5 w-4 rounded-full bg-current transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                  open ? "translate-y-0 -rotate-45" : "translate-y-[5px]"
+                }`}
+              />
+            </span>
           </button>
-          {open && (
-            <>
-              {/* Backdrop: tap outside to close. The panel floats over the content instead of pushing it down. */}
-              <button aria-label="Cerrar menú" tabIndex={-1} onClick={() => setOpen(false)} className="fixed inset-0 -z-10 cursor-default bg-black/50" />
-              <div className="absolute inset-x-4 top-full rounded-2xl border border-zinc-800 bg-zinc-900 p-3 shadow-2xl shadow-black/60">{nav}</div>
-            </>
-          )}
+          <div
+            id="mobile-nav-menu"
+            inert={!open}
+            aria-hidden={!open}
+            className={`absolute inset-x-4 top-full mt-2 origin-top rounded-2xl border border-zinc-800 bg-zinc-900 p-3 shadow-2xl shadow-black/60 transition-[opacity,transform,visibility] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+              open
+                ? "visible translate-y-0 scale-100 opacity-100"
+                : "invisible pointer-events-none -translate-y-2 scale-[0.98] opacity-0"
+            }`}
+          >
+            {nav}
+          </div>
         </header>
+        {/* Backdrop: tap outside to close. Rendered outside the sticky header so fixed inset-0 covers the full viewport despite header backdrop-blur. */}
+        <button
+          type="button"
+          aria-label="Cerrar menú"
+          aria-hidden={!open}
+          tabIndex={-1}
+          inert={!open}
+          onClick={() => setOpen(false)}
+          className={`fixed inset-0 z-30 cursor-default bg-black/50 backdrop-blur-[2px] transition-[opacity,visibility] duration-200 ease-out motion-reduce:transition-none md:hidden ${
+            open ? "visible opacity-100" : "invisible pointer-events-none opacity-0"
+          }`}
+        />
         {children}
       </div>
     </div>

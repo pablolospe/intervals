@@ -76,6 +76,12 @@ body {
   --accent-edge: #1d4ed8;
 }
 
+[data-theme="degrees"] {
+  --color-emerald-100: #fce7f3; --color-emerald-200: #fbcfe8; --color-emerald-300: #f9a8d4;
+  --color-emerald-400: #f06cc0; --color-emerald-500: #ec4899; --color-emerald-600: #db2777;
+  --accent-edge: #a21caf;
+}
+
 @keyframes pop {
   0% { transform: scale(0.6) rotate(-12deg); }
   60% { transform: scale(1.25) rotate(8deg); }

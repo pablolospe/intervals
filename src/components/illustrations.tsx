@@ -73,3 +73,20 @@ export function ScalesArt({ className }: Props) {
     </svg>
   );
 }
+
+/** Harmonic degrees I - IV - V in the suite's pink (#f06cc0). */
+export function DegreesArt({ className }: Props) {
+  return (
+    <svg viewBox="0 0 200 160" aria-hidden className={`select-none ${className ?? ""}`}>
+      <g strokeLinecap="round" strokeLinejoin="round">
+        <path d="M52 104 Q100 132 148 104" fill="none" stroke="#a21caf" strokeWidth="5" strokeDasharray="7 7" />
+        <rect x="18" y="54" width="46" height="54" rx="14" fill="#f9a8d4" stroke="#a21caf" strokeWidth="5" />
+        <rect x="77" y="34" width="46" height="54" rx="14" fill="#f06cc0" stroke="#a21caf" strokeWidth="5" />
+        <rect x="136" y="54" width="46" height="54" rx="14" fill="#f472b6" stroke="#a21caf" strokeWidth="5" />
+        <text x="41" y="88" textAnchor="middle" fill="#18181b" fontSize="22" fontWeight="900">I</text>
+        <text x="100" y="68" textAnchor="middle" fill="#18181b" fontSize="22" fontWeight="900">IV</text>
+        <text x="159" y="88" textAnchor="middle" fill="#18181b" fontSize="22" fontWeight="900">V</text>
+      </g>
+    </svg>
+  );
+}

@@ -4,6 +4,7 @@ import { SuiteShell } from "@/components/suite-shell";
 import { getInterval } from "@/lib/audio/intervals-catalog";
 import { MODULES } from "@/lib/modules";
 import { useChords } from "@/store/chord-store";
+import { useDegrees } from "@/store/degree-store";
 import { useRhythm } from "@/store/rhythm-store";
 import { useScales } from "@/store/scale-store";
 import { useTrainer, type Score } from "@/store/trainer-store";
@@ -35,6 +36,7 @@ export function StatsView() {
   const rhythm = useRhythm((s) => s.stats);
   const chords = useChords((s) => s.stats);
   const scales = useScales((s) => s.stats);
+  const degrees = useDegrees((s) => s.stats);
   const [confirming, setConfirming] = useState(false);
 
   // Weakest first, so what needs practice is at the top.
@@ -43,13 +45,15 @@ export function StatsView() {
     .map(([id, v]) => ({ id, def: getInterval(id), ...v }))
     .sort((a, b) => a.correct / a.total - b.correct / b.total || b.total - a.total);
 
-  const hasData = scores.recognize.total + scores.sing.total + rhythm.total + chords.total + scales.total > 0;
+  const hasData =
+    scores.recognize.total + scores.sing.total + rhythm.total + chords.total + scales.total + degrees.total > 0;
 
   const wipe = () => {
     useTrainer.getState().resetProgress();
     useRhythm.getState().resetProgress();
     useChords.getState().resetProgress();
     useScales.getState().resetProgress();
+    useDegrees.getState().resetProgress();
     setConfirming(false);
   };
 
@@ -62,12 +66,13 @@ export function StatsView() {
         </header>
 
         <div className={`flex flex-col gap-5 transition-opacity ${hydrated ? "" : "opacity-40"}`}>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <SummaryCard title="Adivinar intervalos" accent={color("recognize")} score={scores.recognize} />
             <SummaryCard title="Cantar intervalos" accent={color("sing")} score={scores.sing} />
             <SummaryCard title="Células rítmicas" accent={color("rhythm")} score={rhythm} />
             <SummaryCard title="Acordes tríadas" accent={color("chords")} score={chords} />
             <SummaryCard title="Escalas" accent={color("scales")} score={scales} />
+            <SummaryCard title="Grados I · IV · V" accent={color("degrees")} score={degrees} />
           </ul>
 
           <section aria-labelledby="by-interval" className="rounded-3xl border-2 border-zinc-700/70 bg-[#0b0c10] p-4 sm:p-5">
