@@ -102,7 +102,7 @@ export function PianoKeyboard({
               disabled={!interactive}
               onClick={() => interactive && onKeyPress?.(k.midi)}
               aria-label={formatMidiNote(k.midi, lang, preferFlats, true)}
-              className={`relative flex h-full flex-1 flex-col items-center justify-end rounded-b-[4px] border-r last:border-r-0 pb-1.5 text-[10px] font-bold transition-colors focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-default ${cls}`}
+              className={`relative flex h-full flex-1 flex-col items-center justify-end rounded-b-sm border-r last:border-r-0 pb-1.5 text-[10px] font-bold transition-colors focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-default ${cls}`}
             >
               {hl?.badge ? (
                 <span className="leading-none">{hl.badge}</span>
@@ -130,7 +130,7 @@ export function PianoKeyboard({
               onClick={() => interactive && onKeyPress?.(k.midi)}
               aria-label={formatMidiNote(k.midi, lang, preferFlats, true)}
               style={{ left: `${leftPct}%`, width: `${blackWidthPct}%` }}
-              className={`absolute top-0 z-10 flex h-[60%] -translate-x-1/2 flex-col items-center justify-end rounded-b-[4px] border pb-1 text-[9px] font-bold shadow-md transition-colors focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-default ${cls}`}
+              className={`absolute top-0 z-10 flex h-[60%] -translate-x-1/2 flex-col items-center justify-end rounded-b-sm border pb-1 text-[9px] font-bold shadow-md transition-colors focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-default ${cls}`}
             >
               {hl?.badge ? <span className="leading-none">{hl.badge}</span> : null}
             </button>

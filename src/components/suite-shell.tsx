@@ -89,18 +89,18 @@ export function SuiteShell({ children, active }: { children: React.ReactNode; ac
           >
             <span aria-hidden="true" className="relative flex h-6 w-6 items-center justify-center">
               <span
-                className={`absolute block h-0.5 w-4 rounded-full bg-current transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                  open ? "translate-y-0 rotate-45" : "-translate-y-[5px]"
+                className={`absolute block h-0.5 w-4 rounded-full bg-current transition-[transform,opacity] duration-350 ease-in-out motion-reduce:transition-none ${
+                  open ? "translate-y-0 rotate-45" : "-translate-y-1.25"
                 }`}
               />
               <span
-                className={`absolute block h-0.5 w-4 rounded-full bg-current transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                className={`absolute block h-0.5 w-4 rounded-full bg-current transition-[transform,opacity] duration-300 ease-in-out motion-reduce:transition-none ${
                   open ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
                 }`}
               />
               <span
-                className={`absolute block h-0.5 w-4 rounded-full bg-current transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                  open ? "translate-y-0 -rotate-45" : "translate-y-[5px]"
+                className={`absolute block h-0.5 w-4 rounded-full bg-current transition-[transform,opacity] duration-350 ease-in-out motion-reduce:transition-none ${
+                  open ? "translate-y-0 -rotate-45" : "translate-y-1.25"
                 }`}
               />
             </span>
@@ -109,13 +109,15 @@ export function SuiteShell({ children, active }: { children: React.ReactNode; ac
             id="mobile-nav-menu"
             inert={!open}
             aria-hidden={!open}
-            className={`absolute inset-x-4 top-full mt-2 origin-top rounded-2xl border border-zinc-800 bg-zinc-900 p-3 shadow-2xl shadow-black/60 transition-[opacity,transform,visibility] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            className={`absolute inset-x-4 top-full mt-2 grid origin-top rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl shadow-black/60 transition-[grid-template-rows,opacity,transform] duration-350 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none ${
               open
-                ? "visible translate-y-0 scale-100 opacity-100"
-                : "invisible pointer-events-none -translate-y-2 scale-[0.98] opacity-0"
+                ? "grid-rows-[1fr] translate-y-0 scale-100 opacity-100"
+                : "pointer-events-none grid-rows-[0fr] -translate-y-3 scale-[0.97] opacity-0"
             }`}
           >
-            {nav}
+            <div className="overflow-hidden">
+              <div className="p-3">{nav}</div>
+            </div>
           </div>
         </header>
         {/* Backdrop: tap outside to close. Rendered outside the sticky header so fixed inset-0 covers the full viewport despite header backdrop-blur. */}
@@ -126,8 +128,8 @@ export function SuiteShell({ children, active }: { children: React.ReactNode; ac
           tabIndex={-1}
           inert={!open}
           onClick={() => setOpen(false)}
-          className={`fixed inset-0 z-30 cursor-default bg-black/50 backdrop-blur-[2px] transition-[opacity,visibility] duration-200 ease-out motion-reduce:transition-none md:hidden ${
-            open ? "visible opacity-100" : "invisible pointer-events-none opacity-0"
+          className={`fixed inset-0 z-30 cursor-default bg-black/50 backdrop-blur-[2px] transition-opacity duration-350 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none md:hidden ${
+            open ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         />
         {children}
