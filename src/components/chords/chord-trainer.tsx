@@ -15,19 +15,20 @@ import {
 } from "@/lib/theory";
 import {
   CHORD_UNLOCK_STREAK,
+  qualifiesForUnlock,
   useChords,
   type ChordLevel,
   type ChordTarget,
 } from "@/store/chord-store";
 
-const LEVELS: readonly { id: ChordLevel; label: string }[] = [
-  { id: 1, label: "Nivel 1" },
-  { id: 2, label: "Nivel 2" },
-  { id: 3, label: "Nivel 3" },
+const LEVELS: readonly { id: ChordLevel; label: string; hint: string }[] = [
+  { id: 1, label: "Nivel 1", hint: "Mayor · menor" },
+  { id: 2, label: "Nivel 2", hint: "Mayor · menor · Dism." },
+  { id: 3, label: "Nivel 3", hint: "Mayor · menor · Dism. · Aum." },
 ];
 
 export function ChordTrainer() {
-  const { level, unlockedLevel, enabled, stats, target, answer, checked, justUnlocked } = useChords();
+  const { level, unlockedLevel, unlockStreak, enabled, stats, target, answer, checked, justUnlocked } = useChords();
   const { setLevel, toggleQuality, newChord, guess, giveUp } = useChords.getState();
   const hydrated = useHydrated();
   const [playing, setPlaying] = useState(false);
@@ -118,9 +119,9 @@ export function ChordTrainer() {
         className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col gap-3 p-2.5 pb-8 text-zinc-100 sm:gap-3.5 sm:p-4 md:overflow-y-auto"
       >
         {/* Header */}
-        <header className="flex shrink-0 items-center justify-between gap-2">
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
-            <h1 className="truncate text-xl font-extrabold leading-tight tracking-tight text-emerald-400 sm:text-3xl">
+            <h1 className="text-lg font-extrabold leading-tight tracking-tight text-emerald-400 sm:text-3xl">
               acordes tríadas
             </h1>
             <ActivityInfoButton activity="chords" />
@@ -132,7 +133,7 @@ export function ChordTrainer() {
             }`}
             aria-label={`Aciertos: ${stats.correct}/${stats.total}. Racha: ${stats.streak}`}
           >
-            <span className="text-[11px] text-zinc-400 sm:text-xs">Aciertos</span>
+            <span className="hidden text-[11px] text-zinc-400 sm:inline sm:text-xs">Aciertos</span>
             <b className="tabular-nums text-zinc-100">
               {stats.correct}/{stats.total}
             </b>
@@ -198,8 +199,8 @@ export function ChordTrainer() {
                       }}
                       title={
                         locked
-                          ? `Alcanzá ${CHORD_UNLOCK_STREAK} seguidos en el nivel ${unlockedLevel} para desbloquear`
-                          : undefined
+                          ? `Alcanzá ${CHORD_UNLOCK_STREAK} seguidos en el Nivel ${unlockedLevel} para desbloquear (${lv.hint})`
+                          : lv.hint
                       }
                       className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-45 ${
                         on ? "bg-emerald-400 text-zinc-950 shadow-sm" : "text-zinc-300 hover:text-white"
@@ -213,7 +214,9 @@ export function ChordTrainer() {
               </div>
               {unlockedLevel < 3 && (
                 <span className="text-[11px] text-zinc-400">
-                  {Math.min(stats.streak, CHORD_UNLOCK_STREAK)}/{CHORD_UNLOCK_STREAK} seguidos para Nivel {unlockedLevel + 1}
+                  {level === unlockedLevel && qualifiesForUnlock(level, enabled)
+                    ? `${Math.min(unlockStreak, CHORD_UNLOCK_STREAK)}/${CHORD_UNLOCK_STREAK} seguidos para Nivel ${unlockedLevel + 1}`
+                    : `Activá todos los acordes del Nivel ${unlockedLevel} para desbloquear el Nivel ${unlockedLevel + 1}`}
                 </span>
               )}
             </div>
@@ -335,9 +338,10 @@ export function ChordTrainer() {
                   type="button"
                   onClick={handleGiveUp}
                   disabled={playing}
+                  title="Salta a otro acorde, pero cuenta como error y corta la racha"
                   className="btn btn-ghost btn-sm text-zinc-400"
                 >
-                  Otro acorde
+                  Me rindo
                 </button>
               </div>
 

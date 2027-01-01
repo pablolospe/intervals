@@ -51,3 +51,25 @@ export function ChordsArt({ className }: Props) {
     </svg>
   );
 }
+
+/** Ascending scale steps in the suite's blue (#4f9dff). */
+export function ScalesArt({ className }: Props) {
+  return (
+    <svg viewBox="0 0 200 160" aria-hidden className={`select-none ${className ?? ""}`}>
+      <g strokeLinecap="round" strokeLinejoin="round">
+        <path
+          d="M24 134 H52 V112 H80 V90 H108 V78 H136 V56 H164 V34 H180"
+          fill="none"
+          stroke="#4f9dff"
+          strokeWidth="7"
+        />
+        <circle cx="38" cy="134" r="9" fill="#93c5fd" stroke="#1d4ed8" strokeWidth="4" />
+        <circle cx="66" cy="112" r="9" fill="#60a5fa" stroke="#1d4ed8" strokeWidth="4" />
+        <circle cx="94" cy="90" r="9" fill="#4f9dff" stroke="#1d4ed8" strokeWidth="4" />
+        <circle cx="122" cy="78" r="9" fill="#60a5fa" stroke="#1d4ed8" strokeWidth="4" />
+        <circle cx="150" cy="56" r="9" fill="#4f9dff" stroke="#1d4ed8" strokeWidth="4" />
+        <circle cx="172" cy="34" r="9" fill="#93c5fd" stroke="#1d4ed8" strokeWidth="4" />
+      </g>
+    </svg>
+  );
+}

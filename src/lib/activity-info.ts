@@ -1,4 +1,4 @@
-export type ActivityId = "recognize" | "sing" | "rhythm" | "stats" | "learn-intervals" | "chords" | "learn-chords";
+export type ActivityId = "recognize" | "sing" | "rhythm" | "stats" | "learn-intervals" | "chords" | "learn-chords" | "scales" | "learn-scales";
 
 export interface ActivityInfo {
   title: string;
@@ -110,6 +110,33 @@ export const ACTIVITY_INFO: Record<ActivityId, ActivityInfo> = {
     ],
     musicalSense: [
       "Entender las tríadas como bloques de terceras (+4/+3, +3/+4, +3/+3, +4/+4) conecta el oído con el teclado y hace que armar cualquier acorde sea mecánico.",
+    ],
+  },
+  scales: {
+    title: "Escalas en el piano",
+    subtitle: "Te nombramos una escala y vos tocás sus 8 notas en orden en el teclado.",
+    howItWorks: [
+      "La primera nota (la tónica) ya viene marcada; tocá las 7 notas siguientes en orden ascendente.",
+      "Al comprobar, si hay un error te mostramos exactamente qué paso del patrón (T o S) se rompió y qué nota correspondía.",
+      "Podés activar o desactivar las ayudas «Patrón T/S» y «Nombres» en las teclas cuando quieras exigirte más.",
+      "Alcanzá 5 escalas seguidas para desbloquear el siguiente nivel (hasta escalas menores).",
+    ],
+    musicalSense: [
+      "Una escala no es una lista para memorizar de memoria: es un patrón fijo de tonos y semitonos que se aplica desde cualquier tónica.",
+      "Armarlas en el piano te ayuda a internalizar las alteraciones (sostenidos y bemoles) y a ubicar tonalidades rápido al tocar o improvisar.",
+    ],
+    tip: "Recordá que en una escala diatónica cada nombre de nota aparece una sola vez (en Re mayor es Fa♯, no Sol♭).",
+  },
+  "learn-scales": {
+    title: "Aprender escalas",
+    subtitle: "Explorá el patrón de tonos y semitonos de cada escala y escuchala desde cualquier tónica.",
+    howItWorks: [
+      "Elegí entre Mayor, Menor natural, Menor armónica y Menor melódica para ver su fórmula de pasos.",
+      "Cambiá la tónica para observar cómo el patrón empuja a usar sostenidos o bemoles.",
+      "Tocá «Escuchar escala» o cualquier tecla del piano para oírla.",
+    ],
+    musicalSense: [
+      "Comparar la menor natural con la menor armónica hace evidente el salto de tono y medio (T+S) característico del 7mo grado sensible.",
     ],
   },
 };

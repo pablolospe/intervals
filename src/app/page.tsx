@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ChordsArt, EarArt, MouthArt, RhythmArt, StatsArt } from "@/components/illustrations";
+import { ChordsArt, EarArt, MouthArt, RhythmArt, ScalesArt, StatsArt } from "@/components/illustrations";
 import { SuiteShell } from "@/components/suite-shell";
 import { LEARN_MODULES, MODULES } from "@/lib/modules";
 
 export const metadata = { title: "BurpEars — entrená tus orejas" };
 
-const ART = { recognize: EarArt, sing: MouthArt, rhythm: RhythmArt, chords: ChordsArt, stats: StatsArt } as const;
+const ART = { recognize: EarArt, sing: MouthArt, rhythm: RhythmArt, chords: ChordsArt, scales: ScalesArt, stats: StatsArt } as const;
 
 function MeterArt({ className = "" }: { className?: string }) {
   return (
@@ -37,7 +37,7 @@ export default function Home() {
   return (
     <SuiteShell>
       <main className="flex-1 px-4 pb-10 md:overflow-y-auto md:px-8 md:py-8">
-        <ul className="mx-auto flex max-w-5xl snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-2 md:overflow-visible xl:max-w-6xl xl:grid-cols-4">
+        <ul className="mx-auto flex max-w-5xl snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-3 xl:max-w-6xl">
           {practiceModules.map((m) => {
             const Art = ART[m.id];
             return (
@@ -61,9 +61,9 @@ export default function Home() {
             </span>
             <p className="text-xs text-zinc-400">Fichas y ejemplos para escuchar con calma, sin puntaje.</p>
           </div>
-          <ul className={`flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:gap-4 md:overflow-visible md:pb-0 ${LEARN_MODULES.length > 1 ? "md:grid-cols-2" : "md:grid-cols-1"}`}>
+          <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:pb-0 lg:grid-cols-3">
             {LEARN_MODULES.map((item) => (
-              <li key={item.id} className={LEARN_MODULES.length > 1 ? "w-[82%] shrink-0 snap-center md:w-auto" : "w-full"}>
+              <li key={item.id} className="w-[82%] shrink-0 snap-center md:w-auto">
                 <div className="flex h-full flex-col items-center justify-between gap-4 rounded-[2.5rem] border-2 border-sky-400/30 bg-[#0b0c10] p-6 text-center md:flex-row md:items-center md:justify-between md:rounded-3xl md:p-5 md:text-left xl:p-6">
                   <div className="flex flex-col items-center gap-1.5 md:items-start">
                     <h2 className="text-2xl font-extrabold text-white sm:text-xl">{item.title}</h2>

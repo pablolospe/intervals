@@ -70,6 +70,12 @@ body {
   --accent-edge: #b45309;
 }
 
+[data-theme="scales"] {
+  --color-emerald-100: #dbeafe; --color-emerald-200: #bfdbfe; --color-emerald-300: #93c5fd;
+  --color-emerald-400: #4f9dff; --color-emerald-500: #3b82f6; --color-emerald-600: #2563eb;
+  --accent-edge: #1d4ed8;
+}
+
 @keyframes pop {
   0% { transform: scale(0.6) rotate(-12deg); }
   60% { transform: scale(1.25) rotate(8deg); }

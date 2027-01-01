@@ -48,6 +48,23 @@ describe("chord-store", () => {
     expect(useChords.getState().enabled.diminished).toBe(true);
   });
 
+  it("does not advance unlock progress when a required quality for the level is disabled", () => {
+    for (let i = 0; i < CHORD_UNLOCK_STREAK; i++) {
+      const t = useChords.getState().newChord(() => 0);
+      useChords.getState().guess(t.quality);
+    }
+    expect(useChords.getState().unlockedLevel).toBe(2);
+    useChords.getState().setLevel(2);
+    // Disable diminished on level 2 -> should NOT unlock level 3
+    useChords.getState().toggleQuality("diminished");
+    for (let i = 0; i < CHORD_UNLOCK_STREAK; i++) {
+      const t = useChords.getState().newChord(() => 0);
+      useChords.getState().guess(t.quality);
+    }
+    expect(useChords.getState().unlockedLevel).toBe(2);
+    expect(useChords.getState().unlockStreak).toBe(0);
+  });
+
   it("giveUp counts as a miss, resets streak, and draws a new chord", () => {
     const first = useChords.getState().newChord(() => 0);
     useChords.getState().guess(first.quality);

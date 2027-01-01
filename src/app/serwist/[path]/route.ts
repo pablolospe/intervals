@@ -2,7 +2,7 @@ import { createSerwistRoute } from "@serwist/turbopack";
 import { cacheLife } from "next/cache";
 
 // Pages worth having ready offline. Their HTML is a static shell (cacheComponents), so it can be precached.
-const PAGES = ["/", "/intervalos/adivinar", "/intervalos/cantar", "/ritmo", "/acordes", "/resultados", "/aprender/intervalos", "/aprender/acordes", "/~offline"];
+const PAGES = ["/", "/intervalos/adivinar", "/intervalos/cantar", "/ritmo", "/acordes", "/escalas", "/resultados", "/aprender/intervalos", "/aprender/acordes", "/aprender/escalas", "/~offline"];
 
 // Versions the precached pages: a new value per build makes the service worker refresh them.
 // (Hashed files under /_next/static keep their own hash and are not re-downloaded.)

@@ -33,6 +33,12 @@ export function enabledForLevel(level: ChordLevel): Record<TriadQuality, boolean
   };
 }
 
+/** True when all triad qualities required by `level` are currently active. */
+export function qualifiesForUnlock(level: ChordLevel, enabled: Record<TriadQuality, boolean>): boolean {
+  const req = enabledForLevel(level);
+  return ALL_QUALITIES.every((q) => !req[q] || enabled[q]);
+}
+
 const emptyStats = (): Score => ({ correct: 0, total: 0, streak: 0 });
 const emptyByQuality = (): Record<TriadQuality, ChordQualityStat> => ({
   major: { correct: 0, total: 0 },
@@ -45,6 +51,7 @@ export interface ChordState {
   // Persisted
   level: ChordLevel;
   unlockedLevel: ChordLevel;
+  unlockStreak: number;
   enabled: Record<TriadQuality, boolean>;
   stats: Score;
   byQuality: Record<TriadQuality, ChordQualityStat>;
@@ -63,7 +70,7 @@ export interface ChordState {
   resetProgress: () => void;
 }
 
-type PersistedChords = Pick<ChordState, "level" | "unlockedLevel" | "enabled" | "stats" | "byQuality">;
+type PersistedChords = Pick<ChordState, "level" | "unlockedLevel" | "unlockStreak" | "enabled" | "stats" | "byQuality">;
 
 const isCount = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n >= 0;
 const isLevel = (n: unknown): n is ChordLevel => n === 1 || n === 2 || n === 3;
@@ -73,6 +80,7 @@ function sanitize(raw: unknown): Partial<PersistedChords> {
   const out: Partial<PersistedChords> = {};
   if (isLevel(p.unlockedLevel)) out.unlockedLevel = p.unlockedLevel;
   if (isLevel(p.level)) out.level = p.level;
+  if (isCount(p.unlockStreak)) out.unlockStreak = p.unlockStreak;
   if (p.enabled && typeof p.enabled === "object") {
     const e = p.enabled as Partial<Record<TriadQuality, unknown>>;
     const candidate: Record<TriadQuality, boolean> = {
@@ -131,6 +139,7 @@ export const useChords = create<ChordState>()(
       return {
         level: 1,
         unlockedLevel: 1,
+        unlockStreak: 0,
         enabled: enabledForLevel(1),
         stats: emptyStats(),
         byQuality: emptyByQuality(),
@@ -144,6 +153,7 @@ export const useChords = create<ChordState>()(
           if (level > get().unlockedLevel) return;
           set({
             level,
+            unlockStreak: 0,
             enabled: enabledForLevel(level),
             target: null,
             answer: null,
@@ -153,22 +163,32 @@ export const useChords = create<ChordState>()(
         },
 
         toggleQuality: (q) => {
-          const { enabled } = get();
+          const { enabled, level, unlockStreak } = get();
           const next = { ...enabled, [q]: !enabled[q] };
           const activeCount = ALL_QUALITIES.filter((k) => next[k]).length;
           // At least 2 qualities must remain active to play.
           if (activeCount < 2) return;
-          set({ enabled: next, target: null, answer: null, checked: false, justUnlocked: null });
+          set({
+            enabled: next,
+            // Turning off a required quality for the current level resets unlock progress.
+            unlockStreak: qualifiesForUnlock(level, next) ? unlockStreak : 0,
+            target: null,
+            answer: null,
+            checked: false,
+            justUnlocked: null,
+          });
         },
 
         newChord: draw,
 
         guess: (q) => {
-          const { target, checked, stats, byQuality, level, unlockedLevel } = get();
+          const { target, checked, stats, byQuality, level, unlockedLevel, unlockStreak, enabled } = get();
           if (!target || checked) return false;
           const ok = q === target.quality;
           const nextStreak = ok ? stats.streak + 1 : 0;
-          const shouldUnlock = ok && level === unlockedLevel && unlockedLevel < 3 && nextStreak >= CHORD_UNLOCK_STREAK;
+          const eligible = level === unlockedLevel && unlockedLevel < 3 && qualifiesForUnlock(level, enabled);
+          const nextUnlockStreak = eligible ? (ok ? unlockStreak + 1 : 0) : 0;
+          const shouldUnlock = eligible && nextUnlockStreak >= CHORD_UNLOCK_STREAK;
           const nextUnlocked = shouldUnlock ? ((unlockedLevel + 1) as ChordLevel) : unlockedLevel;
           const prevQ = byQuality[target.quality];
 
@@ -176,6 +196,7 @@ export const useChords = create<ChordState>()(
             answer: q,
             checked: true,
             unlockedLevel: nextUnlocked,
+            unlockStreak: shouldUnlock ? 0 : nextUnlockStreak,
             justUnlocked: shouldUnlock ? nextUnlocked : null,
             stats: {
               correct: stats.correct + (ok ? 1 : 0),
@@ -197,6 +218,7 @@ export const useChords = create<ChordState>()(
           const { target, stats } = get();
           if (!target) return null;
           set({
+            unlockStreak: 0,
             stats: {
               correct: stats.correct,
               total: stats.total + 1,
@@ -210,6 +232,7 @@ export const useChords = create<ChordState>()(
           set({
             level: 1,
             unlockedLevel: 1,
+            unlockStreak: 0,
             enabled: enabledForLevel(1),
             stats: emptyStats(),
             byQuality: emptyByQuality(),
@@ -228,6 +251,7 @@ export const useChords = create<ChordState>()(
       partialize: (s): PersistedChords => ({
         level: s.level,
         unlockedLevel: s.unlockedLevel,
+        unlockStreak: s.unlockStreak,
         enabled: s.enabled,
         stats: s.stats,
         byQuality: s.byQuality,

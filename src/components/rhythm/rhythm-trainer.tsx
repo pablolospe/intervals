@@ -105,16 +105,16 @@ export function RhythmTrainer() {
     <SuiteShell active="rhythm">
     <main data-theme="rhythm" className="mx-auto flex min-h-0 w-full flex-1 max-w-5xl flex-col gap-2.5 p-2.5 text-zinc-100 sm:gap-3 sm:p-4 md:overflow-hidden">
       {/* Header with Suite link, title, and live stats */}
-      <header className="flex shrink-0 items-center justify-between gap-2">
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
-          <h1 className="truncate text-xl font-extrabold leading-tight tracking-tight text-emerald-400 sm:text-2xl">
+          <h1 className="text-lg font-extrabold leading-tight tracking-tight text-emerald-400 sm:text-2xl">
             células rítmicas
           </h1>
           <ActivityInfoButton activity="rhythm" />
         </div>
 
-        <div className={`flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/70 px-2.5 py-1 text-xs transition-opacity sm:px-3 sm:text-sm ${hydrated ? "" : "opacity-40"}`} aria-label={`Aciertos: ${stats.correct}/${stats.total}. Racha: ${stats.streak}`}>
-          <span className="text-zinc-400 text-[11px] sm:text-xs">Aciertos</span>
+        <div className={`flex shrink-0 items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/70 px-2.5 py-1 text-xs transition-opacity sm:px-3 sm:text-sm ${hydrated ? "" : "opacity-40"}`} aria-label={`Aciertos: ${stats.correct}/${stats.total}. Racha: ${stats.streak}`}>
+          <span className="hidden text-zinc-400 text-[11px] sm:inline sm:text-xs">Aciertos</span>
           <b className="tabular-nums text-zinc-100">{stats.correct}/{stats.total}</b>
           <span className="text-zinc-600">·</span>
           <span className="text-zinc-400 text-[11px] sm:text-xs">Racha</span>
