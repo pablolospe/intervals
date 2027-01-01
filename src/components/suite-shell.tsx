@@ -109,7 +109,7 @@ export function SuiteShell({ children, active }: { children: React.ReactNode; ac
             id="mobile-nav-menu"
             inert={!open}
             aria-hidden={!open}
-            className={`absolute inset-x-4 top-full mt-2 grid origin-top rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl shadow-black/60 transition-[grid-template-rows,opacity,transform] duration-350 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none ${
+            className={`absolute inset-x-4 top-full mt-2 grid origin-top rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl shadow-black/60 transition-[grid-template-rows,opacity,transform] duration-350 ease-in-out motion-reduce:transition-none ${
               open
                 ? "grid-rows-[1fr] translate-y-0 scale-100 opacity-100"
                 : "pointer-events-none grid-rows-[0fr] -translate-y-3 scale-[0.97] opacity-0"
@@ -128,7 +128,7 @@ export function SuiteShell({ children, active }: { children: React.ReactNode; ac
           tabIndex={-1}
           inert={!open}
           onClick={() => setOpen(false)}
-          className={`fixed inset-0 z-30 cursor-default bg-black/50 backdrop-blur-[2px] transition-opacity duration-350 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none md:hidden ${
+          className={`fixed inset-0 z-30 cursor-default bg-black/50 backdrop-blur-[2px] transition-opacity duration-350 ease-in-out motion-reduce:transition-none md:hidden ${
             open ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         />
