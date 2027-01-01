@@ -1,4 +1,4 @@
-export type ActivityId = "recognize" | "sing" | "rhythm" | "stats";
+export type ActivityId = "recognize" | "sing" | "rhythm" | "stats" | "learn-intervals";
 
 export interface ActivityInfo {
   title: string;
@@ -70,5 +70,19 @@ export const ACTIVITY_INFO: Record<ActivityId, ActivityInfo> = {
       "El progreso en audioperceptiva mejora mucho más rápido cuando dedicás tiempo a los intervalos que te generan confusión en lugar de repetir los que ya dominás.",
       "Por eso los intervalos con menor porcentaje aparecen arriba: usá esa lista como guía para elegir qué practicar en «Cantar intervalos».",
     ],
+  },
+  "learn-intervals": {
+    title: "Biblioteca de intervalos",
+    subtitle: "Explorá los 12 intervalos, sus canciones de referencia y sus personajes sin puntaje ni apuro.",
+    howItWorks: [
+      "Cambiá entre ascendente (↑) y descendente (↓) para ver cómo cambia la sensación y las canciones de referencia.",
+      "Tocá cualquier tarjeta para escuchar el intervalo, verlo marcado en el piano y conocer el personaje asociado.",
+      "Tocá el título de cualquier canción para escuchar su motivo, o tocá las teclas del piano libremente.",
+    ],
+    musicalSense: [
+      "Asociar cada intervalo con el inicio de una canción que ya conocés (asociación mnémica) te permite reconocer y cantar saltos con precisión sin depender de oído absoluto.",
+      "Comparar el mismo intervalo hacia arriba y hacia abajo ayuda a evitar una confusión muy común: una 5ta justa subiendo suena muy distinta a una 5ta justa bajando.",
+    ],
+    tip: "Cuando termines de escuchar uno que te cuesta, usá el botón «Practicar este intervalo» para pasar directo a Cantar intervalos.",
   },
 };

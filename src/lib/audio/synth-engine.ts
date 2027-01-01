@@ -67,6 +67,19 @@ export interface SynthOptions {
   volume?: number;
 }
 
+export interface ChordOptions {
+  when?: number;
+  duration?: number;
+  /** Seconds between consecutive notes when arpeggiating (0 = block chord). */
+  arpeggioDelay?: number;
+  velocity?: number;
+}
+
+export interface ProgressionStep {
+  midis: readonly number[];
+  beats: number;
+}
+
 /**
  * Warm electric-piano voice: triangle + sine (+ soft octave) -> lowpass whose cutoff
  * closes over the note -> ADSR gain -> master. All timing on the hardware clock.
@@ -161,5 +174,49 @@ export class SynthEngine {
     }
     const last = plan[plan.length - 1];
     return last ? last.start + last.duration + this.adsr.release : 0;
+  }
+
+  /** Play multiple MIDI notes simultaneously (block) or arpeggiated. Returns total length in seconds. */
+  playChord(midis: readonly number[], opts: ChordOptions = {}): number {
+    if (midis.length === 0) return 0;
+    const when = opts.when ?? this.ctx.currentTime + 0.05;
+    const duration = opts.duration ?? 1.4;
+    const arpeggioDelay = opts.arpeggioDelay ?? 0;
+    const baseVelocity = opts.velocity ?? 0.85;
+    // Scale velocity gently by sqrt(N) so polyphonic chords stay warm without clipping.
+    const perVoice = baseVelocity / Math.sqrt(midis.length);
+
+    let maxEnd = when;
+    for (let i = 0; i < midis.length; i++) {
+      const noteStart = when + i * arpeggioDelay;
+      const noteDur = Math.max(0.15, duration - i * arpeggioDelay * 0.35);
+      const end = this.playNote(midis[i], noteStart, noteDur, perVoice);
+      if (end > maxEnd) maxEnd = end;
+    }
+    return Math.max(0, maxEnd - when);
+  }
+
+  /** Play a sequence of chords back-to-back on the hardware clock. Returns total length in seconds. */
+  playProgression(
+    steps: readonly ProgressionStep[],
+    bpm = 80,
+    startAt = this.ctx.currentTime + 0.05,
+    articulation = 0.94,
+  ): number {
+    if (steps.length === 0) return 0;
+    const beat = 60 / bpm;
+    let t = 0;
+    for (const step of steps) {
+      const slot = step.beats * beat;
+      if (step.midis.length > 0) {
+        this.playChord(step.midis, {
+          when: startAt + t,
+          duration: slot * articulation,
+          velocity: 0.82,
+        });
+      }
+      t += slot;
+    }
+    return t + this.adsr.release;
   }
 }

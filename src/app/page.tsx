@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { EarArt, MouthArt, RhythmArt, StatsArt } from "@/components/illustrations";
 import { SuiteShell } from "@/components/suite-shell";
-import { MODULES } from "@/lib/modules";
+import { LEARN_MODULES, MODULES } from "@/lib/modules";
 
 export const metadata = { title: "BurpEars — entrená tus orejas" };
 
@@ -51,6 +51,34 @@ export default function Home() {
             );
           })}
         </ul>
+        <section aria-label="Aprender" className="mx-auto mt-4 max-w-5xl md:mt-6 xl:max-w-6xl">
+          <div className="mb-2.5 flex items-center gap-2 px-1">
+            <span className="rounded-full bg-sky-400/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-sky-300 ring-1 ring-sky-400/30">
+              Aprender
+            </span>
+            <p className="text-xs text-zinc-400">Fichas y ejemplos para escuchar con calma, sin puntaje.</p>
+          </div>
+          <ul className={`flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:gap-4 md:overflow-visible md:pb-0 ${LEARN_MODULES.length > 1 ? "md:grid-cols-2" : "md:grid-cols-1"}`}>
+            {LEARN_MODULES.map((item) => (
+              <li key={item.id} className={LEARN_MODULES.length > 1 ? "w-[82%] shrink-0 snap-center md:w-auto" : "w-full"}>
+                <div className="flex h-full flex-col items-center justify-between gap-4 rounded-[2.5rem] border-2 border-sky-400/30 bg-[#0b0c10] p-6 text-center md:flex-row md:items-center md:justify-between md:rounded-3xl md:p-5 md:text-left xl:p-6">
+                  <div className="flex flex-col items-center gap-1.5 md:items-start">
+                    <h2 className="text-2xl font-extrabold text-white sm:text-xl">{item.title}</h2>
+                    <p className="max-w-[20rem] text-sm text-zinc-300 md:max-w-2xl">{item.desc}</p>
+                  </div>
+                  <Link
+                    href={item.href}
+                    style={{ background: item.color }}
+                    className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold text-zinc-950 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:w-auto md:px-5 md:py-2.5 md:text-sm"
+                  >
+                    {item.cta} <span aria-hidden>→</span>
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section aria-label="Próximos módulos" className="mx-auto mt-4 max-w-5xl md:mt-6 xl:max-w-6xl">
           <ul className={`flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:gap-4 md:overflow-visible md:pb-0 ${UPCOMING.length > 1 ? "md:grid-cols-2" : "md:grid-cols-1"}`}>
             {UPCOMING.map((item) => {

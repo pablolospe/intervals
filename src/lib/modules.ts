@@ -4,3 +4,14 @@ export const MODULES = [
   { id: "rhythm", href: "/ritmo", title: "Células rítmicas", desc: "Escuchá un compás y adiviná las 4 células rítmicas que sonaron.", color: "#ffcf3f", cta: "Comenzar" },
   { id: "stats", href: "/resultados", title: "Resultados", desc: "Mirá tu progreso y en qué intervalos te cuesta más.", color: "#a78bfa", cta: "Ver resultados" },
 ] as const;
+
+export const LEARN_MODULES = [
+  {
+    id: "learn-intervals",
+    href: "/aprender/intervalos",
+    title: "Biblioteca de intervalos",
+    desc: "Escuchá los 12 intervalos, sus personajes y las 51 canciones de referencia, sin puntaje ni apuro.",
+    color: "#38bdf8",
+    cta: "Explorar",
+  },
+] as const;

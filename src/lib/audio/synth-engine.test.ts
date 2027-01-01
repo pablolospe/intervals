@@ -103,4 +103,33 @@ describe("SynthEngine", () => {
     expect(oscs[3].start).toHaveBeenCalledWith(10.3);
     expect(oscs[0].stop.mock.calls[0][0]).toBeLessThan(10.35);
   });
+
+  it("playChord schedules block and arpeggiated chords on the hardware clock", () => {
+    const { ctx, oscs } = fakeCtx();
+    const synth = new SynthEngine(ctx);
+    const dur = synth.playChord([60, 64, 67], { when: 5, duration: 1.2, arpeggioDelay: 0.1 });
+    // 3 notes * 3 oscillators = 9 oscillators
+    expect(oscs).toHaveLength(9);
+    expect(oscs[0].start).toHaveBeenCalledWith(5);
+    expect(oscs[3].start).toHaveBeenCalledWith(5.1);
+    expect(oscs[6].start).toHaveBeenCalledWith(5.2);
+    expect(dur).toBeGreaterThan(1.2);
+  });
+
+  it("playProgression schedules consecutive chords at the requested tempo", () => {
+    const { ctx, oscs } = fakeCtx();
+    const synth = new SynthEngine(ctx);
+    const total = synth.playProgression(
+      [
+        { midis: [48, 64, 67], beats: 2 },
+        { midis: [53, 65, 69], beats: 2 },
+      ],
+      60,
+      10,
+    );
+    expect(oscs).toHaveLength(18);
+    expect(oscs[0].start).toHaveBeenCalledWith(10);
+    expect(oscs[9].start).toHaveBeenCalledWith(12);
+    expect(total).toBeGreaterThan(4);
+  });
 });

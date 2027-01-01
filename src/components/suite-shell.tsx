@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { MODULES } from "@/lib/modules";
+import { LEARN_MODULES, MODULES } from "@/lib/modules";
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
@@ -22,16 +22,37 @@ export function Logo({ className = "" }: { className?: string }) {
 /** Mobile top bar with a hamburger menu + desktop sidebar. */
 export function SuiteShell({ children, active }: { children: React.ReactNode; active?: string }) {
   const [open, setOpen] = useState(false);
+  const practiceModules = MODULES.filter((m) => m.id !== "stats");
+  const statsModule = MODULES.find((m) => m.id === "stats")!;
   const nav = (
     <nav aria-label="Principal" className="flex flex-col gap-1 text-sm font-semibold">
       <Link href="/" onClick={() => setOpen(false)} className={`rounded-full px-4 py-2 ${!active ? "bg-[#14d6cc] text-zinc-950" : "text-zinc-300 hover:text-white"}`}>
         Inicio
       </Link>
-      {MODULES.map((m) => (
+
+      <p className="mt-3 px-4 pb-0.5 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+        Practicar
+      </p>
+      {practiceModules.map((m) => (
         <Link key={m.id} href={m.href} onClick={() => setOpen(false)} className={`rounded-full px-4 py-2 ${active === m.id ? "text-zinc-950" : "text-zinc-300 hover:text-white"}`} style={active === m.id ? { background: m.color } : undefined}>
           {m.title}
         </Link>
       ))}
+
+      <p className="mt-3 px-4 pb-0.5 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+        Aprender
+      </p>
+      {LEARN_MODULES.map((m) => (
+        <Link key={m.id} href={m.href} onClick={() => setOpen(false)} className={`rounded-full px-4 py-2 ${active === m.id ? "text-zinc-950" : "text-zinc-300 hover:text-white"}`} style={active === m.id ? { background: m.color } : undefined}>
+          {m.title}
+        </Link>
+      ))}
+
+      <div className="mt-3 border-t border-zinc-800/80 pt-3">
+        <Link href={statsModule.href} onClick={() => setOpen(false)} className={`block rounded-full px-4 py-2 ${active === statsModule.id ? "text-zinc-950" : "text-zinc-300 hover:text-white"}`} style={active === statsModule.id ? { background: statsModule.color } : undefined}>
+          {statsModule.title}
+        </Link>
+      </div>
     </nav>
   );
   return (
